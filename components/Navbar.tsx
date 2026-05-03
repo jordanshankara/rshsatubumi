@@ -63,16 +63,18 @@ export default function Navbar() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 9l-7 7-7-7" />
                     </svg>
                   </button>
-                  <div className="dropdown-menu hidden absolute top-full left-0 mt-2 glass-card rounded-xl py-2 min-w-[200px] z-50">
-                    {item.dropdown.map((sub) => (
-                      <Link
-                        key={sub.href}
-                        href={sub.href}
-                        className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-[#e8f5e9] hover:text-[#1a6b2f] transition-colors rounded-lg mx-1"
-                      >
-                        {sub.label}
-                      </Link>
-                    ))}
+                  <div className="dropdown-menu hidden absolute top-full left-0 pt-2 z-50">
+                    <div className="glass-card rounded-xl py-2 min-w-[200px] shadow-[0_8px_24px_rgba(13,61,26,0.15)]">
+                      {item.dropdown.map((sub) => (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          className="block px-4 py-2.5 text-sm text-gray-700 hover:bg-[#e8f5e9] hover:text-[#1a6b2f] transition-colors rounded-lg mx-1"
+                        >
+                          {sub.label}
+                        </Link>
+                      ))}
+                    </div>
                   </div>
                 </div>
               ) : (
