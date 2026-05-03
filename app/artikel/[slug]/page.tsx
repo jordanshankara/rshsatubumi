@@ -42,21 +42,14 @@ function renderContent(content: string[]) {
     if (line.startsWith("## ")) {
       flushList();
       elements.push(
-        <h2
-          key={key++}
-          className="text-2xl font-bold mt-8 mb-3"
-          style={{ color: "var(--primary)" }}
-        >
+        <h2 key={key++} className="text-2xl font-bold mt-8 mb-3 text-[#0d3d1a]">
           {line.slice(3)}
         </h2>
       );
     } else if (line.startsWith("### ")) {
       flushList();
       elements.push(
-        <h3
-          key={key++}
-          className="text-xl font-semibold mt-6 mb-2 text-gray-800"
-        >
+        <h3 key={key++} className="text-xl font-semibold mt-6 mb-2 text-[#1a6b2f]">
           {line.slice(4)}
         </h3>
       );
@@ -85,55 +78,60 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-12">
-      <Link
-        href="/artikel"
-        className="text-sm hover:underline mb-6 inline-block"
-        style={{ color: "var(--primary)" }}
-      >
-        ← Kembali ke Artikel
-      </Link>
-
-      <div className="flex flex-wrap gap-2 mb-4">
-        {article.categories.map((cat) => (
-          <span
-            key={cat}
-            className="text-xs px-2 py-1 rounded-full font-medium"
-            style={{
-              backgroundColor: "var(--primary-bg)",
-              color: "var(--primary)",
-            }}
+    <>
+      {/* Header */}
+      <section className="gradient-hero relative overflow-hidden py-16 px-4">
+        <div className="blob absolute -top-20 right-0 w-96 h-96 bg-green-300/35" />
+        <div className="max-w-3xl mx-auto relative">
+          <Link
+            href="/artikel"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1a6b2f] hover:text-[#f97316] transition-colors mb-6"
           >
-            {cat}
-          </span>
-        ))}
-      </div>
+            ← Kembali ke Artikel
+          </Link>
 
-      <h1 className="text-3xl font-bold text-gray-900 mb-3 leading-tight">
-        {article.title}
-      </h1>
+          <div className="flex flex-wrap gap-2 mb-4">
+            {article.categories.map((cat) => (
+              <span key={cat} className="text-xs px-3 py-1 rounded-full font-semibold bg-green-100 text-[#1a6b2f]">
+                {cat}
+              </span>
+            ))}
+          </div>
 
-      <div className="flex items-center gap-4 text-sm text-gray-500 mb-8 pb-6 border-b border-gray-200">
-        <span>{article.date}</span>
-        {article.author && <span>Oleh {article.author}</span>}
-      </div>
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0d3d1a] mb-4 leading-tight">
+            {article.title}
+          </h1>
 
-      <div className="prose-custom">{renderContent(article.content)}</div>
+          <div className="flex items-center gap-4 text-sm text-gray-500">
+            <span>{article.date}</span>
+            {article.author && <span>Oleh {article.author}</span>}
+          </div>
+        </div>
+      </section>
 
-      <div className="mt-12 pt-8 border-t border-gray-200">
-        <p className="text-gray-600 mb-4">
-          Ingin berkonsultasi lebih lanjut? Hubungi kami sekarang.
-        </p>
-        <a
-          href="https://wa.me/628166772250"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-block px-6 py-3 rounded-lg text-white font-semibold transition-opacity hover:opacity-90"
-          style={{ backgroundColor: "var(--primary)" }}
-        >
-          Hubungi via WhatsApp
-        </a>
-      </div>
-    </div>
+      {/* Content */}
+      <section className="py-12 px-4 bg-white relative overflow-hidden">
+        <div className="blob absolute top-0 right-0 w-72 h-72 bg-green-100/50" />
+        <div className="max-w-3xl mx-auto relative">
+          <div className="glass-card rounded-2xl p-8 sm:p-10">
+            <div>{renderContent(article.content)}</div>
+          </div>
+
+          <div className="mt-8 glass-card rounded-2xl p-6 sm:p-8">
+            <p className="text-gray-600 mb-5 text-sm">
+              Ingin berkonsultasi lebih lanjut? Hubungi kami sekarang.
+            </p>
+            <a
+              href="https://wa.me/628166772250"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#f97316] text-white font-semibold rounded-xl hover:bg-[#ea6d0a] transition-all shadow-[0_4px_12px_rgba(249,115,22,0.35)]"
+            >
+              Hubungi via WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
