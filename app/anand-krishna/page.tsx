@@ -6,8 +6,8 @@ export default function AnandKrishnaPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden py-32 px-4 text-center">
-        <Image src={images.anandKrishna} alt="Anand Krishna" fill className="object-cover object-top" />
+      <section className="relative overflow-hidden py-28 px-4 text-center">
+        <Image src={images.greenHeader} alt="" fill className="object-cover object-center" priority />
         <div className="absolute inset-0 bg-gradient-to-b from-green-950/75 via-green-900/65 to-green-950/80" />
         <div className="relative z-10">
           <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">Pendiri &amp; Inspirator</span>
@@ -21,16 +21,32 @@ export default function AnandKrishnaPage() {
         <div className="blob absolute bottom-10 left-10 w-64 h-64 bg-emerald-100/40" />
         <div className="max-w-4xl mx-auto relative">
           <div className="glass-card rounded-3xl p-8 sm:p-10 mb-8">
+            {/* Photo + Bio layout */}
+            <div className="flex flex-col sm:flex-row gap-8 items-start mb-6">
+              <div className="flex-shrink-0 mx-auto sm:mx-0">
+                <div className="relative w-44 h-44 rounded-full overflow-hidden ring-4 ring-[#52c273]/40 shadow-xl">
+                  <Image
+                    src={images.anandKrishna}
+                    alt="Anand Krishna"
+                    fill
+                    className="object-cover object-top"
+                  />
+                </div>
+                <p className="text-center text-xs text-[#1a6b2f] font-semibold mt-2">Anand Krishna</p>
+              </div>
+              <div className="flex-1 space-y-4 text-gray-700 leading-relaxed text-sm">
+                <p>
+                  Bangga dengan akar budayanya dari Peradaban dan Kebudayaan Sunda-Sindhu-Saraswati yang Gemilang, Anand Krishna dilahirkan di Solo, Jawa Tengah pada 1956.
+                </p>
+                <p>
+                  Sejak usia belia, ia sudah menunjukkan bakat kepemimpinan yang luar biasa dalam setiap bidang yang ia geluti — dari dunia bisnis hingga spiritual. Tidak heran kalau dalam waktu singkat ia berhasil membangun sebuah kerajaan bisnis yang sangat sukses.
+                </p>
+                <p>
+                  Namun, di balik kesuksesan itu, Anand Krishna menderita penyakit leukemia yang hampir merenggut nyawanya. Berhadapan dengan kematian, ia memutuskan untuk meninggalkan semua harta bendanya dan melakukan perjalanan spiritual yang mendalam.
+                </p>
+              </div>
+            </div>
             <div className="space-y-4 text-gray-700 leading-relaxed text-sm">
-              <p>
-                Bangga dengan akar budayanya dari Peradaban dan Kebudayaan Sunda-Sindhu-Saraswati yang Gemilang, Anand Krishna dilahirkan di Solo, Jawa Tengah pada 1956.
-              </p>
-              <p>
-                Sejak usia belia, ia sudah menunjukkan bakat kepemimpinan yang luar biasa dalam setiap bidang yang ia geluti — dari dunia bisnis hingga spiritual. Tidak heran kalau dalam waktu singkat ia berhasil membangun sebuah kerajaan bisnis yang sangat sukses.
-              </p>
-              <p>
-                Namun, di balik kesuksesan itu, Anand Krishna menderita penyakit leukemia yang hampir merenggut nyawanya. Berhadapan dengan kematian, ia memutuskan untuk meninggalkan semua harta bendanya dan melakukan perjalanan spiritual yang mendalam.
-              </p>
               <p>
                 Perjalanan itu membawanya ke berbagai penjuru dunia — India, Tibet, Nepal, Israel, Eropa — di mana ia berguru dengan para master spiritual dari berbagai tradisi. Pengalaman-pengalaman ini membentuk pandangannya yang unik tentang spiritualitas lintas batas agama dan budaya.
               </p>

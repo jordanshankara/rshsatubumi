@@ -1,16 +1,19 @@
+import Image from "next/image";
+import { images } from "@/lib/images";
+
 const WA_LINK = "https://wa.me/628166772250";
 
 export default function KontakPage() {
   return (
     <>
       {/* Header */}
-      <section className="gradient-hero relative overflow-hidden py-20 px-4 text-center">
-        <div className="blob absolute -top-20 right-0 w-96 h-96 bg-green-300/35" />
-        <div className="blob absolute bottom-0 left-0 w-72 h-72 bg-emerald-200/30" />
-        <div className="relative">
+      <section className="relative overflow-hidden py-28 px-4 text-center">
+        <Image src={images.greenHeader} alt="" fill className="object-cover object-center" priority />
+        <div className="absolute inset-0 bg-gradient-to-b from-green-950/75 via-green-900/65 to-green-950/80" />
+        <div className="relative z-10">
           <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">Contact</span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0d3d1a] mb-3">Hubungi Kami</h1>
-          <p className="text-gray-600 text-lg max-w-md mx-auto">Kami siap membantu perjalanan kesehatan holistik Anda</p>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">Hubungi Kami</h1>
+          <p className="text-green-200 text-lg max-w-md mx-auto">Kami siap membantu perjalanan kesehatan holistik Anda</p>
         </div>
       </section>
 
@@ -86,12 +89,29 @@ export default function KontakPage() {
                 {/* Social Media */}
                 <div className="glass-card rounded-2xl p-5">
                   <h3 className="font-bold text-[#0d3d1a] mb-3">Media Sosial</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {["Instagram", "TikTok", "Facebook"].map((s) => (
-                      <span key={s} className="px-4 py-1.5 rounded-full text-sm font-semibold text-[#1a6b2f] border border-[#1a6b2f]/30 bg-green-50 hover:bg-[#1a6b2f] hover:text-white transition-colors cursor-pointer">
-                        {s}
-                      </span>
-                    ))}
+                  <div className="flex flex-wrap gap-3">
+                    <a
+                      href="https://www.instagram.com/rshsatubumi/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-[#1a6b2f] border border-[#1a6b2f]/30 bg-green-50 hover:bg-[#1a6b2f] hover:text-white transition-colors"
+                    >
+                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                      </svg>
+                      Instagram
+                    </a>
+                    <a
+                      href="https://www.tiktok.com/@rshsatubumi"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold text-[#1a6b2f] border border-[#1a6b2f]/30 bg-green-50 hover:bg-[#1a6b2f] hover:text-white transition-colors"
+                    >
+                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/>
+                      </svg>
+                      TikTok
+                    </a>
                   </div>
                 </div>
               </div>
@@ -99,19 +119,20 @@ export default function KontakPage() {
 
             {/* Right: Map + CTA */}
             <div className="space-y-6">
-              {/* Google Maps */}
+              {/* Google Maps — directions from Summarecon Bogor exit */}
               <div className="rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(13,61,26,0.12)]">
                 <iframe
-                  src="https://maps.google.com/maps?q=Jl.+Raya+Bukit+Pelangi+Km.+2+Gadog+Ciawi+Bogor&output=embed"
+                  src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d31640.45744!2d106.848!3d-6.703!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x2e69c3b08f58d261%3A0x5027a76e352be40!2sSummarecon+Bogor!3m2!1d-6.5925!2d106.8106!4m5!1s0x2e6964dd20d61fcb%3A0x2e6fdac6a72a2c1f!2sRumah+Sehat+Holistik+Satu+Bumi%2C+Jl.+Raya+Bukit+Pelangi%2C+Gadog%2C+Kec.+Ciawi%2C+Bogor%2C+Jawa+Barat!3m2!1d-6.7027!2d106.8583!5e0!3m2!1sid!2sid!4v1"
                   width="100%"
-                  height="300"
+                  height="320"
                   loading="lazy"
                   className="border-0 block"
-                  title="Lokasi RSH Satu Bumi"
+                  title="Rute ke RSH Satu Bumi dari Exit Tol Summarecon Bogor"
+                  allowFullScreen
                 />
               </div>
               <a
-                href="https://maps.google.com/?q=Jl.+Raya+Bukit+Pelangi+Km.+2+Gadog+Ciawi+Bogor"
+                href="https://www.google.com/maps/dir/Summarecon+Bogor/Rumah+Sehat+Holistik+Satu+Bumi,+Jl.+Raya+Bukit+Pelangi,+Gadog,+Ciawi,+Bogor"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1a6b2f] hover:text-[#f97316] transition-colors"
@@ -119,7 +140,7 @@ export default function KontakPage() {
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
-                Buka di Google Maps
+                Lihat Rute dari Exit Tol Summarecon Bogor
               </a>
 
               {/* WA CTA */}

@@ -1,13 +1,16 @@
+import Image from "next/image";
+import { images } from "@/lib/images";
+
 export default function YayasanAnandAshramPage() {
   return (
     <>
       {/* Header */}
-      <section className="gradient-hero relative overflow-hidden py-20 px-4 text-center">
-        <div className="blob absolute -top-20 right-0 w-96 h-96 bg-green-300/35" />
-        <div className="blob absolute bottom-0 left-0 w-72 h-72 bg-emerald-200/30" />
-        <div className="relative">
+      <section className="relative overflow-hidden py-28 px-4 text-center">
+        <Image src={images.anandAshram} alt="Yayasan Anand Ashram" fill className="object-cover object-center" priority />
+        <div className="absolute inset-0 bg-gradient-to-b from-green-950/80 via-green-900/70 to-green-950/85" />
+        <div className="relative z-10">
           <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">Yayasan</span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0d3d1a]">Tentang Yayasan Anand Ashram</h1>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">Tentang Yayasan Anand Ashram</h1>
         </div>
       </section>
 

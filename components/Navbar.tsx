@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 const WA_LINK = "https://wa.me/628166772250";
 
@@ -36,20 +37,15 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 leading-tight group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1a6b2f] to-[#52c273] flex items-center justify-center flex-shrink-0 shadow-md">
-              <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-13.26 6.41L6 8l-1.5-3.5A.79.79 0 003.1 4L2 5.1c.18.18 8 8 15 2.9z"/>
-              </svg>
-            </div>
-            <div>
-              <span className="text-base font-bold text-[#0d3d1a] leading-tight block group-hover:text-[#1a6b2f] transition-colors">
-                Rumah Sehat Holistik Satu Bumi
-              </span>
-              <span className="text-xs text-gray-500 block">
-                Perjalanan Menuju Kesehatan Holistik Secara Alami
-              </span>
-            </div>
+          <Link href="/" className="flex items-center flex-shrink-0">
+            <Image
+              src="/assets/logo/logo-rec-colored.png"
+              alt="Rumah Sehat Holistik Satu Bumi"
+              width={200}
+              height={52}
+              className="object-contain h-12 w-auto"
+              priority
+            />
           </Link>
 
           {/* Desktop Nav */}

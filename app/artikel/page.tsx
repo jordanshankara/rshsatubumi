@@ -3,6 +3,7 @@ import Image from "next/image";
 import { articles } from "@/lib/articles";
 import { images } from "@/lib/images";
 
+
 export const metadata = {
   title: "Artikel - Rumah Sehat Holistik Satu Bumi",
   description: "Artikel kesehatan holistik dari Rumah Sehat Holistik Satu Bumi",
@@ -16,13 +17,13 @@ export default function ArtikelPage() {
   return (
     <>
       {/* Header */}
-      <section className="gradient-hero relative overflow-hidden py-20 px-4 text-center">
-        <div className="blob absolute -top-20 right-0 w-96 h-96 bg-green-300/35" />
-        <div className="blob absolute bottom-0 left-0 w-72 h-72 bg-emerald-200/30" />
-        <div className="relative">
+      <section className="relative overflow-hidden py-28 px-4 text-center">
+        <Image src={images.greenHeader} alt="" fill className="object-cover object-center" priority />
+        <div className="absolute inset-0 bg-gradient-to-b from-green-950/75 via-green-900/65 to-green-950/80" />
+        <div className="relative z-10">
           <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">Edukasi</span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0d3d1a] mb-3">Artikel Kesehatan</h1>
-          <p className="text-gray-600 text-lg max-w-md mx-auto">Informasi dan edukasi kesehatan holistik untuk Anda</p>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">Artikel Kesehatan</h1>
+          <p className="text-green-200 text-lg max-w-md mx-auto">Informasi dan edukasi kesehatan holistik untuk Anda</p>
         </div>
       </section>
 

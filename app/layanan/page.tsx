@@ -8,13 +8,13 @@ export default function LayananPage() {
   return (
     <>
       {/* Header */}
-      <section className="gradient-hero relative overflow-hidden py-20 px-4 text-center">
-        <div className="blob absolute -top-20 right-0 w-96 h-96 bg-green-300/35" />
-        <div className="blob absolute bottom-0 left-0 w-72 h-72 bg-emerald-200/30" />
-        <div className="relative">
+      <section className="relative overflow-hidden py-28 px-4 text-center">
+        <Image src={images.greenHeader} alt="" fill className="object-cover object-center" priority />
+        <div className="absolute inset-0 bg-gradient-to-b from-green-950/75 via-green-900/65 to-green-950/80" />
+        <div className="relative z-10">
           <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">Services</span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0d3d1a] mb-3">Layanan Pengobatan Kami</h1>
-          <p className="text-[#1a6b2f] text-lg max-w-xl mx-auto">Pendekatan holistik yang menyentuh tubuh, pikiran &amp; jiwa</p>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">Layanan Pengobatan Kami</h1>
+          <p className="text-green-200 text-lg max-w-xl mx-auto">Pendekatan holistik yang menyentuh tubuh, pikiran &amp; jiwa</p>
         </div>
       </section>
 
@@ -96,10 +96,8 @@ export default function LayananPage() {
           <p className="text-green-200 text-lg mb-4 leading-relaxed max-w-2xl mx-auto">
             Program yang dirancang untuk membantu Anda mengubah gaya hidup menjadi sehat sejati dan seimbang. Selama 7 hari, Anda akan menjalani detoks alami, pola makan bergizi, meditasi, dan aktivitas fisik yang mendukung penyembuhan tubuh dan pikiran secara holistik.
           </p>
-          <div className="bg-white/10 backdrop-blur-md inline-flex flex-col sm:flex-row gap-1 sm:gap-6 px-6 py-3 rounded-2xl mt-2 border border-white/20">
+          <div className="bg-white/10 backdrop-blur-md inline-flex px-6 py-3 rounded-2xl mt-2 border border-white/20">
             <p className="text-[#52c273] font-semibold text-lg italic">Your Luxury Healing Program</p>
-            <span className="hidden sm:block text-white/30">|</span>
-            <p className="text-[#52c273] font-semibold text-lg italic">100% Offline is The New Luxury</p>
           </div>
         </div>
       </section>
