@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { getArticleBySlug, getAllSlugs } from "@/lib/articles";
+import { images } from "@/lib/images";
 
 export function generateStaticParams() {
   return getAllSlugs().map((slug) => ({ slug }));
@@ -79,6 +81,20 @@ export default async function ArticlePage({
 
   return (
     <>
+      {/* Hero image */}
+      {images.articles[slug] && (
+        <div className="relative h-72 sm:h-96 overflow-hidden">
+          <Image
+            src={images.articles[slug]}
+            alt={article.title}
+            fill
+            className="object-cover object-center"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-green-950/70 to-transparent" />
+        </div>
+      )}
+
       {/* Header */}
       <section className="gradient-hero relative overflow-hidden py-16 px-4">
         <div className="blob absolute -top-20 right-0 w-96 h-96 bg-green-300/35" />

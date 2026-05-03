@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { images } from "@/lib/images";
 
 const WA_LINK = "https://wa.me/628166772250";
 
@@ -12,6 +14,7 @@ const services = [
     title: "Quantum Scanning",
     badge: "Tes Kesehatan",
     desc: "Deteksi kelemahan tubuh secara cepat, akurat, dan tanpa radiasi menggunakan teknologi Magnetic Resonance Modulation.",
+    img: images.serviceQScan,
   },
   {
     icon: (
@@ -22,6 +25,7 @@ const services = [
     title: "Divya Aushadh",
     badge: "Neo Zen Reiki",
     desc: "Pengobatan menggunakan energi alam untuk meningkatkan aliran energi ke seluruh tubuh dan membantu proses penyembuhan alami.",
+    img: images.serviceDivya,
   },
   {
     icon: (
@@ -32,6 +36,7 @@ const services = [
     title: "Sehat dalam Sekejap",
     badge: "Program Cepat",
     desc: "Teknik detoksifikasi, pola makan sehat, dan keseimbangan tubuh-pikiran yang mudah diterapkan dalam waktu singkat.",
+    img: images.serviceSehat,
   },
   {
     icon: (
@@ -42,6 +47,7 @@ const services = [
     title: "7 Hari Menuju Sehat",
     badge: "Program Ekslusif",
     desc: "Detoks alami, pola makan bergizi, meditasi, dan aktivitas fisik untuk penyembuhan tubuh dan pikiran secara holistik.",
+    img: images.service7Hari,
   },
 ];
 
@@ -56,38 +62,46 @@ export default function HomePage() {
   return (
     <>
       {/* HERO SECTION */}
-      <section className="gradient-hero relative overflow-hidden min-h-[88vh] flex items-center py-20 px-4">
-        {/* Decorative blobs */}
-        <div className="blob absolute -top-32 -right-32 w-[500px] h-[500px] bg-green-300/35" />
-        <div className="blob absolute -bottom-20 -left-20 w-96 h-96 bg-emerald-400/25" />
-        <div className="blob absolute top-1/2 left-1/3 w-72 h-72 bg-lime-300/20" />
+      <section className="relative overflow-hidden min-h-[88vh] flex items-center py-20 px-4">
+        {/* Background image */}
+        <Image
+          src={images.heroBg}
+          alt=""
+          fill
+          className="object-cover object-center"
+          priority
+          quality={85}
+        />
+        {/* Gradient overlay — left is dark for text, right fades out */}
+        <div className="absolute inset-0 bg-gradient-to-r from-green-950/90 via-green-900/75 to-green-800/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-green-950/50 via-transparent to-transparent" />
 
-        <div className="max-w-7xl mx-auto w-full relative">
+        <div className="max-w-7xl mx-auto w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
             {/* Left: Text */}
             <div className="lg:col-span-3">
-              <div className="inline-flex items-center gap-2 glass-card px-4 py-2 rounded-full mb-6 text-sm font-semibold text-[#1a6b2f]">
+              <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-2 rounded-full mb-6 text-sm font-semibold text-green-100">
                 <span>🌿</span>
                 <span>Holistik &amp; Alami — Tubuh, Pikiran &amp; Jiwa</span>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-[#0d3d1a] leading-[1.1] mb-5">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] mb-5">
                 Rumah Sehat<br />
-                <span className="text-[#1a6b2f]">Holistik</span><br />
+                <span className="text-green-300">Holistik</span><br />
                 Satu Bumi
               </h1>
 
-              <p className="text-gray-500 text-xs sm:text-sm mb-2 font-medium">
+              <p className="text-green-200/80 text-xs sm:text-sm mb-2 font-medium">
                 Dibawah Naungan Yayasan Manusia Sehat Anand Krishna
               </p>
-              <p className="text-gray-700 text-lg sm:text-xl mb-8 leading-relaxed max-w-lg">
+              <p className="text-green-100 text-lg sm:text-xl mb-8 leading-relaxed max-w-lg">
                 Perjalanan menuju kesehatan sejati yang menyentuh tubuh, pikiran, dan jiwa — dengan pendekatan holistik alami.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link
                   href="/tentang-kami"
-                  className="px-8 py-3.5 bg-[#1a6b2f] text-white font-semibold rounded-xl hover:bg-[#0d3d1a] transition-all shadow-[0_4px_16px_rgba(26,107,47,0.35)] hover:shadow-[0_8px_24px_rgba(26,107,47,0.45)] hover:-translate-y-0.5"
+                  className="px-8 py-3.5 bg-white text-[#1a6b2f] font-semibold rounded-xl hover:bg-green-50 transition-all shadow-lg hover:-translate-y-0.5"
                 >
                   Pelajari Selengkapnya
                 </Link>
@@ -95,67 +109,44 @@ export default function HomePage() {
                   href={WA_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-3.5 bg-[#f97316] text-white font-semibold rounded-xl hover:bg-[#ea6d0a] transition-all shadow-[0_4px_16px_rgba(249,115,22,0.35)] hover:shadow-[0_8px_24px_rgba(249,115,22,0.45)] hover:-translate-y-0.5"
+                  className="px-8 py-3.5 bg-[#f97316] text-white font-semibold rounded-xl hover:bg-[#ea6d0a] transition-all shadow-[0_4px_16px_rgba(249,115,22,0.45)] hover:-translate-y-0.5"
                 >
                   Konsultasi Offline Gratis!
                 </a>
               </div>
             </div>
 
-            {/* Right: Glass Visual Panel */}
+            {/* Right: Glass card with person photo */}
             <div className="lg:col-span-2 relative">
-              <div className="glass-card rounded-3xl p-8 relative overflow-hidden">
-                {/* Inner blob */}
-                <div className="blob absolute -top-10 -right-10 w-48 h-48 bg-green-200/50" />
-
-                {/* Central visual */}
-                <div className="relative text-center mb-6">
-                  <div className="w-28 h-28 rounded-full bg-gradient-to-br from-[#2d9348] to-[#52c273] flex items-center justify-center mx-auto shadow-[0_8px_32px_rgba(45,147,72,0.4)]">
-                    <svg className="w-14 h-14 text-white" fill="currentColor" viewBox="0 0 24 24">
-                      <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-13.26 6.41L6 8l-1.5-3.5A.79.79 0 003.1 4L2 5.1c.18.18 8 8 15 2.9z"/>
-                    </svg>
+              <div className="bg-white/15 backdrop-blur-xl border border-white/30 rounded-3xl p-5 shadow-2xl">
+                {/* Person photo */}
+                <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden mb-4">
+                  <Image
+                    src={images.heroPerson}
+                    alt="Terapis RSH Satu Bumi"
+                    fill
+                    className="object-cover object-top"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-green-950/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-3 left-3 right-3">
+                    <p className="text-white font-bold text-sm">RSH Satu Bumi</p>
+                    <p className="text-green-200 text-xs">Kesehatan Holistik Alami</p>
                   </div>
-                  <p className="mt-3 font-bold text-[#0d3d1a] text-lg">Kesehatan Holistik</p>
-                  <p className="text-sm text-gray-500">Body • Mind • Soul</p>
                 </div>
 
                 {/* Floating stat chips */}
-                <div className="grid grid-cols-1 gap-3">
-                  <div className="glass-dark rounded-2xl px-4 py-3 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#2d9348]/80 flex items-center justify-center flex-shrink-0">
-                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
+                <div className="grid grid-cols-3 gap-2">
+                  {[
+                    { val: "15+", label: "Tahun" },
+                    { val: "1000+", label: "Pasien" },
+                    { val: "95%", label: "Puas" },
+                  ].map((s) => (
+                    <div key={s.label} className="bg-white/20 backdrop-blur-sm rounded-xl p-2.5 text-center border border-white/20">
+                      <p className="text-white font-bold text-base leading-none">{s.val}</p>
+                      <p className="text-green-200 text-[10px] mt-0.5">{s.label}</p>
                     </div>
-                    <div>
-                      <p className="text-white font-bold text-lg leading-none">15+</p>
-                      <p className="text-green-300 text-xs">Tahun Pengalaman</p>
-                    </div>
-                  </div>
-
-                  <div className="glass-dark rounded-2xl px-4 py-3 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#f97316]/80 flex items-center justify-center flex-shrink-0">
-                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-lg leading-none">1000+</p>
-                      <p className="text-green-300 text-xs">Pasien Terlayani</p>
-                    </div>
-                  </div>
-
-                  <div className="glass-dark rounded-2xl px-4 py-3 flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#1a6b2f]/80 flex items-center justify-center flex-shrink-0">
-                      <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <p className="text-white font-bold text-lg leading-none">95%</p>
-                      <p className="text-green-300 text-xs">Tingkat Kepuasan</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -164,7 +155,7 @@ export default function HomePage() {
       </section>
 
       {/* INFO BAR */}
-      <section className="relative -mt-1 px-4 py-5" style={{ background: "rgba(13,61,26,0.92)", backdropFilter: "blur(8px)" }}>
+      <section className="relative px-4 py-5" style={{ background: "rgba(13,61,26,0.95)" }}>
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-8 text-sm">
           <div className="flex items-center gap-3 text-green-100">
             <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
@@ -206,8 +197,31 @@ export default function HomePage() {
             <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold">ABOUT US</span>
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            {/* Left: Glass stats card */}
-            <div className="glass-card rounded-3xl p-8">
+            {/* Left: photo + glass overlay */}
+            <div className="relative rounded-3xl overflow-hidden aspect-[4/3] shadow-[0_8px_40px_rgba(13,61,26,0.18)]">
+              <Image
+                src={images.aboutPhoto}
+                alt="Fasilitas RSH Satu Bumi"
+                fill
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-green-950/70 via-transparent to-transparent" />
+              {/* Glass stats overlay at bottom */}
+              <div className="absolute bottom-4 left-4 right-4 grid grid-cols-2 gap-3">
+                {[
+                  { num: "15+", label: "Tahun Pengalaman" },
+                  { num: "1000+", label: "Pasien Terlayani" },
+                ].map((s) => (
+                  <div key={s.label} className="bg-white/20 backdrop-blur-md rounded-xl p-3 border border-white/30">
+                    <p className="text-white font-bold text-xl leading-none">{s.num}</p>
+                    <p className="text-green-200 text-xs mt-0.5">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: text */}
+            <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-[#0d3d1a] mb-5 leading-snug">
                 Perawatan Kesehatan Terbaik untuk Keluarga Anda
               </h2>
@@ -248,24 +262,6 @@ export default function HomePage() {
                 </a>
               </div>
             </div>
-
-            {/* Right: Stats grid */}
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { num: "15+", label: "Tahun Pengalaman", color: "from-green-500 to-emerald-600" },
-                { num: "1000+", label: "Pasien Terlayani", color: "from-orange-400 to-orange-600" },
-                { num: "95%", label: "Tingkat Kepuasan", color: "from-teal-500 to-green-600" },
-                { num: "7", label: "Program Terapis", color: "from-lime-500 to-green-500" },
-              ].map((s) => (
-                <div key={s.label} className="glass-card rounded-2xl p-6 text-center hover:-translate-y-1 transition-transform">
-                  <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center mx-auto mb-3`}>
-                    <span className="text-white text-xs font-bold">#</span>
-                  </div>
-                  <p className="text-3xl font-bold text-[#0d3d1a]">{s.num}</p>
-                  <p className="text-xs text-gray-500 mt-1">{s.label}</p>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -290,22 +286,36 @@ export default function HomePage() {
             {services.map((service, i) => (
               <div
                 key={i}
-                className="glass-card rounded-2xl p-6 hover:-translate-y-2 hover:shadow-[0_16px_48px_rgba(13,61,26,0.18)] transition-all duration-300 group"
+                className="glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_16px_48px_rgba(13,61,26,0.18)] transition-all duration-300 group"
               >
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1a6b2f] to-[#52c273] flex items-center justify-center mb-4 text-white shadow-[0_4px_12px_rgba(26,107,47,0.35)] group-hover:scale-110 transition-transform">
-                  {service.icon}
+                {/* Card image */}
+                <div className="relative h-40 overflow-hidden">
+                  <Image
+                    src={service.img}
+                    alt={service.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-green-950/60 to-transparent" />
+                  <div className="absolute top-3 left-3">
+                    <span className="text-xs font-bold text-white bg-[#f97316] px-2.5 py-1 rounded-full uppercase tracking-wide">
+                      {service.badge}
+                    </span>
+                  </div>
+                  <div className="absolute bottom-3 right-3 w-9 h-9 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-white border border-white/30">
+                    {service.icon}
+                  </div>
                 </div>
-                <span className="inline-block text-xs font-bold text-[#f97316] bg-orange-50 px-2 py-0.5 rounded-full mb-2 uppercase tracking-wide">
-                  {service.badge}
-                </span>
-                <h3 className="font-bold text-[#0d3d1a] mb-2 text-base">{service.title}</h3>
-                <p className="text-gray-600 text-sm leading-relaxed mb-4">{service.desc}</p>
-                <Link
-                  href="/layanan"
-                  className="text-[#1a6b2f] text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all group-hover:text-[#f97316]"
-                >
-                  Selengkapnya <span>→</span>
-                </Link>
+                <div className="p-5">
+                  <h3 className="font-bold text-[#0d3d1a] mb-2 text-base">{service.title}</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-4">{service.desc}</p>
+                  <Link
+                    href="/layanan"
+                    className="text-[#1a6b2f] text-sm font-semibold flex items-center gap-1 hover:gap-2 transition-all group-hover:text-[#f97316]"
+                  >
+                    Selengkapnya <span>→</span>
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
@@ -331,24 +341,30 @@ export default function HomePage() {
       <section className="relative py-20 px-4 overflow-hidden bg-white">
         <div className="blob absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-72 bg-green-100/60" />
         <div className="max-w-7xl mx-auto relative">
-          <div className="glass-card rounded-3xl overflow-hidden">
+          <div className="glass-card rounded-3xl overflow-hidden shadow-[0_8px_40px_rgba(13,61,26,0.12)]">
             <div className="grid grid-cols-1 lg:grid-cols-2">
-              {/* Left: dark green */}
-              <div className="relative p-10 overflow-hidden" style={{ background: "linear-gradient(135deg, #0d3d1a 0%, #1a6b2f 100%)" }}>
-                <div className="blob absolute -top-10 -right-10 w-48 h-48 bg-green-400/20" />
-                <div className="relative">
-                  <span className="inline-block text-xs font-bold text-[#f97316] bg-orange-500/20 px-3 py-1 rounded-full mb-4 uppercase tracking-wide">
+              {/* Left: photo + dark overlay */}
+              <div className="relative min-h-[360px] overflow-hidden">
+                <Image
+                  src={images.ctaPhoto}
+                  alt="Tim Terapis RSH Satu Bumi"
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-green-950/85 via-green-900/70 to-green-800/40" />
+                <div className="relative z-10 p-10 h-full flex flex-col justify-center">
+                  <span className="inline-block text-xs font-bold text-[#f97316] bg-orange-500/20 px-3 py-1 rounded-full mb-4 uppercase tracking-wide w-fit">
                     Tim Profesional
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 leading-snug">
                     Terapis Berpengalaman &amp; Bersertifikasi
                   </h2>
                   <p className="text-green-200 mb-6 leading-relaxed text-sm">
-                    Tim terapis kami memiliki pengalaman lebih dari 8–20 tahun dengan sertifikasi resmi. Kami berkomitmen untuk membantu Anda mencapai kesehatan holistik yang sejati.
+                    Tim terapis kami memiliki pengalaman lebih dari 8–20 tahun dengan sertifikasi resmi. Berkomitmen penuh untuk kesehatan holistik Anda.
                   </p>
                   <Link
                     href="/tentang-kami"
-                    className="inline-block px-6 py-3 bg-white text-[#1a6b2f] font-semibold rounded-xl hover:bg-[#e8f5e9] transition-colors text-sm"
+                    className="inline-block px-6 py-3 bg-white text-[#1a6b2f] font-semibold rounded-xl hover:bg-[#e8f5e9] transition-colors text-sm w-fit"
                   >
                     Kenali Tim Kami →
                   </Link>
@@ -356,7 +372,7 @@ export default function HomePage() {
               </div>
               {/* Right: light glass */}
               <div className="p-10 flex flex-col justify-center">
-                <span className="inline-block text-xs font-bold text-[#1a6b2f] bg-green-100 px-3 py-1 rounded-full mb-4 uppercase tracking-wide">
+                <span className="inline-block text-xs font-bold text-[#1a6b2f] bg-green-100 px-3 py-1 rounded-full mb-4 uppercase tracking-wide w-fit">
                   Mulai Perjalanan Anda
                 </span>
                 <h3 className="text-xl font-bold text-[#0d3d1a] mb-3">

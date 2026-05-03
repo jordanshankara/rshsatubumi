@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { articles } from "@/lib/articles";
+import { images } from "@/lib/images";
 
 export const metadata = {
   title: "Artikel - Rumah Sehat Holistik Satu Bumi",
@@ -35,6 +37,17 @@ export default function ArtikelPage() {
                 key={article.slug}
                 className="glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_16px_48px_rgba(13,61,26,0.18)] transition-all duration-300 group"
               >
+                {images.articles[article.slug] && (
+                  <div className="relative h-48 overflow-hidden">
+                    <Image
+                      src={images.articles[article.slug]}
+                      alt={article.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-green-950/50 to-transparent" />
+                  </div>
+                )}
                 <div className="p-6">
                   <div className="flex flex-wrap gap-2 mb-3">
                     {article.categories.map((cat) => (
