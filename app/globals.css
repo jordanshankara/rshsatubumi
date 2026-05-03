@@ -1,12 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #1a1a1a;
-  --primary: #2D6A4F;
-  --primary-dark: #1B4332;
-  --primary-light: #52B788;
-  --primary-bg: #D8F3DC;
+  --background: #f8fffe;
+  --foreground: #0d2b1a;
+  --primary: #1a6b2f;
+  --primary-dark: #0d3d1a;
+  --primary-mid: #2d9348;
+  --primary-light: #52c273;
+  --primary-bg: #e8f5e9;
+  --accent: #f97316;
+  --accent-dark: #ea6d0a;
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px rgba(13, 61, 26, 0.12);
+  --glass-dark-bg: rgba(13, 61, 26, 0.6);
+  --glass-dark-border: rgba(255, 255, 255, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -15,7 +27,57 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* dropdown CSS */
+/* Glassmorphism cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-dark {
+  background: var(--glass-dark-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-dark-border);
+}
+
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Gradient hero background */
+.gradient-hero {
+  background: linear-gradient(135deg, #b7e1c4 0%, #d4edda 35%, #e8f5e9 65%, #f1f8e9 100%);
+}
+
+/* Decorative blob */
+.blob {
+  border-radius: 9999px;
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+/* Dropdown */
 .dropdown:hover .dropdown-menu {
   display: block;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #e8f5e9;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d9348;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #1a6b2f;
 }

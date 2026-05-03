@@ -2,77 +2,140 @@ export default function YayasanAnandAshramPage() {
   return (
     <>
       {/* Header */}
-      <section className="bg-[#D8F3DC] py-16 px-4 text-center">
-        <h1 className="text-3xl sm:text-4xl font-bold text-[#1B4332]">Tentang Yayasan Anand Ashram</h1>
+      <section className="gradient-hero relative overflow-hidden py-20 px-4 text-center">
+        <div className="blob absolute -top-20 right-0 w-96 h-96 bg-green-300/35" />
+        <div className="blob absolute bottom-0 left-0 w-72 h-72 bg-emerald-200/30" />
+        <div className="relative">
+          <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">Yayasan</span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0d3d1a]">Tentang Yayasan Anand Ashram</h1>
+        </div>
       </section>
 
       {/* Content */}
-      <section className="py-16 px-4">
-        <div className="max-w-4xl mx-auto space-y-6 text-gray-700 leading-relaxed">
-          <p>
-            Yayasan Anand Ashram adalah sebuah lembaga nirlaba yang didirikan oleh Anand Krishna dengan misi mulia: membantu setiap manusia untuk tumbuh dan berkembang secara utuh — jasmani, rohani, dan spiritual.
-          </p>
-          <p>
-            Berdiri sejak tahun 1990-an, Yayasan Anand Ashram telah berkembang menjadi salah satu lembaga pengembangan diri dan spiritualitas yang paling berpengaruh di Indonesia. Dengan puluhan ribu anggota aktif dan jutaan pembaca buku karya Anand Krishna, pengaruhnya telah menyentuh kehidupan banyak orang di seluruh penjuru Nusantara.
-          </p>
+      <section className="py-20 px-4 bg-white relative overflow-hidden">
+        <div className="blob absolute top-10 right-10 w-80 h-80 bg-green-100/50" />
+        <div className="blob absolute bottom-10 left-10 w-64 h-64 bg-emerald-100/40" />
+        <div className="max-w-4xl mx-auto relative space-y-8">
 
-          <h2 className="text-2xl font-bold text-[#1B4332] mt-8">Visi & Misi</h2>
-          <p>
-            Yayasan Anand Ashram berkomitmen untuk mewujudkan manusia Indonesia yang sehat, cerdas, dan berkarakter — manusia yang mampu memberikan kontribusi nyata bagi bangsa dan kemanusiaan.
-          </p>
+          {/* Intro */}
+          <div className="glass-card rounded-3xl p-8 sm:p-10">
+            <p className="text-gray-700 leading-relaxed mb-4 text-sm">
+              Yayasan Anand Ashram adalah sebuah lembaga nirlaba yang didirikan oleh Anand Krishna dengan misi mulia: membantu setiap manusia untuk tumbuh dan berkembang secara utuh — jasmani, rohani, dan spiritual.
+            </p>
+            <p className="text-gray-700 leading-relaxed text-sm">
+              Berdiri sejak tahun 1990-an, Yayasan Anand Ashram telah berkembang menjadi salah satu lembaga pengembangan diri dan spiritualitas yang paling berpengaruh di Indonesia. Dengan puluhan ribu anggota aktif dan jutaan pembaca buku karya Anand Krishna, pengaruhnya telah menyentuh kehidupan banyak orang di seluruh penjuru Nusantara.
+            </p>
+          </div>
 
-          <h2 className="text-2xl font-bold text-[#1B4332] mt-8">Program dan Kegiatan</h2>
-          <p>
-            Yayasan Anand Ashram menyelenggarakan berbagai program dan kegiatan yang dirancang untuk mendukung pertumbuhan holistik setiap individu, antara lain:
-          </p>
-          <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>Program meditasi reguler di berbagai kota</li>
-            <li>Kelas yoga dan pranayama</li>
-            <li>Seminar dan workshop pengembangan diri</li>
-            <li>Retreat spiritual di berbagai lokasi</li>
-            <li>Program kesehatan holistik melalui Rumah Sehat Holistik Satu Bumi</li>
-            <li>Penerbitan dan distribusi buku-buku karya Anand Krishna</li>
-            <li>Program sosial dan kemanusiaan</li>
-          </ul>
+          {/* Visi & Misi */}
+          <div className="glass-card rounded-2xl p-8">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#1a6b2f] to-[#52c273] flex items-center justify-center">
+                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+              </div>
+              <h2 className="text-xl font-bold text-[#0d3d1a]">Visi &amp; Misi</h2>
+            </div>
+            <p className="text-gray-700 text-sm leading-relaxed">
+              Yayasan Anand Ashram berkomitmen untuk mewujudkan manusia Indonesia yang sehat, cerdas, dan berkarakter — manusia yang mampu memberikan kontribusi nyata bagi bangsa dan kemanusiaan.
+            </p>
+          </div>
 
-          <h2 className="text-2xl font-bold text-[#1B4332] mt-8">Jaringan Ashram dan Centre</h2>
-          <p>
-            Yayasan Anand Ashram memiliki jaringan yang luas di seluruh Indonesia, dengan pusat-pusat kegiatan di berbagai kota:
-          </p>
-          <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>Anand Ashram Jakarta — pusat kegiatan utama di ibukota</li>
-            <li>Anand Ashram Ubud, Bali — retreat dan meditasi di jantung budaya Bali</li>
-            <li>Anand Krishna Centre Kuta, Bali</li>
-            <li>Anand Krishna Centre Singaraja, Bali</li>
-            <li>One Earth Retreat Centre Bogor — untuk program retreat dan kesehatan holistik</li>
-            <li>Dan berbagai centre lainnya di kota-kota besar Indonesia</li>
-          </ul>
+          {/* Program */}
+          <div className="glass-card rounded-2xl p-8">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#f97316] to-[#ea6d0a] flex items-center justify-center">
+                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                </svg>
+              </div>
+              <h2 className="text-xl font-bold text-[#0d3d1a]">Program dan Kegiatan</h2>
+            </div>
+            <p className="text-gray-700 text-sm mb-4">
+              Yayasan Anand Ashram menyelenggarakan berbagai program dan kegiatan yang dirancang untuk mendukung pertumbuhan holistik setiap individu, antara lain:
+            </p>
+            <ul className="space-y-2">
+              {[
+                "Program meditasi reguler di berbagai kota",
+                "Kelas yoga dan pranayama",
+                "Seminar dan workshop pengembangan diri",
+                "Retreat spiritual di berbagai lokasi",
+                "Program kesehatan holistik melalui Rumah Sehat Holistik Satu Bumi",
+                "Penerbitan dan distribusi buku-buku karya Anand Krishna",
+                "Program sosial dan kemanusiaan",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm text-gray-700">
+                  <div className="w-5 h-5 rounded-full bg-[#2d9348] flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <h2 className="text-2xl font-bold text-[#1B4332] mt-8">Pendekatan Holistik</h2>
-          <p>
-            Yang membedakan Yayasan Anand Ashram dari lembaga-lembaga sejenis adalah pendekatannya yang benar-benar holistik. Tidak ada sekat antara kesehatan fisik, kesehatan mental, dan pertumbuhan spiritual — semuanya dipandang sebagai satu kesatuan yang tidak terpisahkan.
-          </p>
-          <p>
-            Ajaran-ajaran yang dikembangkan di Anand Ashram tidak berafiliasi dengan satu agama tertentu, melainkan mengambil inti kebijaksanaan dari berbagai tradisi spiritual dunia — Hindu, Buddha, Islam, Kristen, dan lainnya — dan menyajikannya dalam format yang dapat diterima dan diterapkan oleh siapa saja, tanpa memandang latar belakang agama atau budaya mereka.
-          </p>
+          {/* Jaringan */}
+          <div className="glass-card rounded-2xl p-8">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#2d9348] to-[#52c273] flex items-center justify-center">
+                <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <h2 className="text-xl font-bold text-[#0d3d1a]">Jaringan Ashram dan Centre</h2>
+            </div>
+            <ul className="space-y-2">
+              {[
+                "Anand Ashram Jakarta — pusat kegiatan utama di ibukota",
+                "Anand Ashram Ubud, Bali — retreat dan meditasi di jantung budaya Bali",
+                "Anand Krishna Centre Kuta, Bali",
+                "Anand Krishna Centre Singaraja, Bali",
+                "One Earth Retreat Centre Bogor — untuk program retreat dan kesehatan holistik",
+                "Dan berbagai centre lainnya di kota-kota besar Indonesia",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm text-gray-700">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#f97316] flex-shrink-0 mt-1.5" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <h2 className="text-2xl font-bold text-[#1B4332] mt-8">Hubungan dengan Rumah Sehat Holistik Satu Bumi</h2>
-          <p>
-            Rumah Sehat Holistik Satu Bumi adalah salah satu wujud nyata dari misi Yayasan Anand Ashram dalam bidang kesehatan. Didirikan di bawah Yayasan Manusia Sehat Anand Krishna, RSH Satu Bumi mengimplementasikan prinsip-prinsip kesehatan holistik yang telah dikembangkan selama bertahun-tahun dalam ekosistem Anand Ashram.
-          </p>
-          <p>
-            Di sinilah para terapis yang telah terlatih dalam tradisi dan pendekatan Anand Ashram memberikan pelayanan kesehatan yang mencakup tubuh, pikiran, dan jiwa — melayani setiap individu yang datang dengan penuh kasih, perhatian, dan profesionalisme.
-          </p>
+          {/* Pendekatan & Hubungan dengan RSH */}
+          <div className="glass-card rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-[#0d3d1a] mb-4">Pendekatan Holistik</h2>
+            <p className="text-gray-700 text-sm leading-relaxed mb-4">
+              Yang membedakan Yayasan Anand Ashram adalah pendekatannya yang benar-benar holistik. Tidak ada sekat antara kesehatan fisik, kesehatan mental, dan pertumbuhan spiritual — semuanya dipandang sebagai satu kesatuan yang tidak terpisahkan.
+            </p>
+            <p className="text-gray-700 text-sm leading-relaxed">
+              Ajaran-ajaran yang dikembangkan di Anand Ashram tidak berafiliasi dengan satu agama tertentu, melainkan mengambil inti kebijaksanaan dari berbagai tradisi spiritual dunia dan menyajikannya dalam format yang dapat diterima oleh siapa saja.
+            </p>
+          </div>
 
-          {/* Info link */}
-          <div className="mt-10 pt-8 border-t border-gray-200">
+          <div className="glass-card rounded-2xl p-8">
+            <h2 className="text-xl font-bold text-[#0d3d1a] mb-4">Hubungan dengan Rumah Sehat Holistik Satu Bumi</h2>
+            <p className="text-gray-700 text-sm leading-relaxed mb-4">
+              Rumah Sehat Holistik Satu Bumi adalah salah satu wujud nyata dari misi Yayasan Anand Ashram dalam bidang kesehatan. Didirikan di bawah Yayasan Manusia Sehat Anand Krishna, RSH Satu Bumi mengimplementasikan prinsip-prinsip kesehatan holistik yang telah dikembangkan selama bertahun-tahun dalam ekosistem Anand Ashram.
+            </p>
+            <p className="text-gray-700 text-sm leading-relaxed">
+              Di sinilah para terapis yang telah terlatih dalam tradisi dan pendekatan Anand Ashram memberikan pelayanan kesehatan yang mencakup tubuh, pikiran, dan jiwa.
+            </p>
+          </div>
+
+          {/* CTA */}
+          <div className="text-center pt-2">
             <a
               href="https://anandashram.or.id"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block px-6 py-3 bg-[#2D6A4F] text-white font-semibold rounded-lg hover:bg-[#1B4332] transition-colors"
+              className="inline-block px-8 py-3.5 bg-[#1a6b2f] text-white font-semibold rounded-xl hover:bg-[#0d3d1a] transition-all shadow-[0_4px_16px_rgba(26,107,47,0.3)] hover:-translate-y-0.5"
             >
-              Info Selengkapnya
+              Info Selengkapnya →
             </a>
           </div>
         </div>
