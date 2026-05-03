@@ -1,54 +1,82 @@
-const P = (id: number, w = 1260, h = 750) =>
+const P = (id: number, w = 800, h = 500) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}&h=${h}&dpr=1`;
 
 export const images = {
   // ── Homepage ──────────────────────────────────────────────────
-  heroBg:       P(6294476, 1920, 1080), // lush green nature/forest
-  heroPerson:   P(6931856, 800,  900),  // woman wellness holistic
-  aboutPhoto:   P(4716817, 800,  600),  // wellness center interior
-  ctaPhoto:     P(11036673, 800, 600),  // wellness therapy session
+  heroBg:      "/assets/env/env-1.jpeg",
+  heroPerson:  "/assets/env/building-2.jpeg",
+  aboutPhoto:  "/assets/env/env-4.jpg",
+  ctaPhoto:    "/assets/env/tim.JPG",
+
+  // ── Green header (used on all non-homepage page headers) ─────
+  greenHeader: "/assets/green.webp",
 
   // ── Services ─────────────────────────────────────────────────
-  serviceQScan: P(7089024,  800, 500),  // medical scanning technology
-  serviceDivya: P(5240734,  800, 500),  // healing hands / reiki
-  serviceSehat: P(6958165,  800, 500),  // healthy active woman
-  service7Hari: P(5573584,  1260, 750), // nature wellness retreat
+  serviceQScan: "/assets/latihan/quantum.webp",
+  serviceDivya: "/assets/latihan/reiki.JPG",
+  serviceSehat: "/assets/latihan/meditasi.JPG",
+  service7Hari: "/assets/latihan/yoga.jpg",
 
-  // ── People / Portraits ───────────────────────────────────────
-  anandKrishna: P(7113506,  600, 800),  // spiritual man portrait
-  maArchana:    P(6766558,  600, 800),  // woman healer / ayurveda
+  // ── Founders ─────────────────────────────────────────────────
+  anandKrishna: "/assets/founder/guruji.png",
+  maArchana:    "/assets/founder/ma.jpg",
 
-  // ── Story / Pages ────────────────────────────────────────────
-  sembuhHeader:    P(4340795,  1260, 600), // mountain / spiritual journey
-  tentangFacility: P(34761566, 1260, 600), // wellness center exterior
+  // ── Facility / Pages ─────────────────────────────────────────
+  tentangFacility: "/assets/env/building.jpg",
+  anandAshram:     "/assets/anand-ashram.webp",
 
-  // ── Articles (one per slug) ──────────────────────────────────
+  // ── Doctors (Dewan Pengawas) ──────────────────────────────────
+  doctors: {
+    danny:  "/assets/doctor/dokter-danny.jpg",
+    made:   "/assets/doctor/dokter-made.jpg",
+    lili:   "/assets/doctor/dokter-lili.jpg",
+    jeumpa: "/assets/doctor/dokter-jeumpa.png",
+  },
+
+  // ── Terapis ───────────────────────────────────────────────────
+  terapis: {
+    michael:  "/assets/terapis/terapis-michael.png",
+    tanti:    "/assets/terapis/terapis-tanti.jpg",
+    liny:     "/assets/terapis/terapis-liny.jpg",
+    dewi:     "/assets/terapis/terapis-dewi.jpg",
+    ismoyo:   "/assets/terapis/terapis-ismoyo.jpg",
+    wito:     "/assets/terapis/terapis-wito.jpg",
+    muslihah: "/assets/terapis/terapis-muslihah.jpg",
+  },
+
+  // ── Logo ──────────────────────────────────────────────────────
+  logoColored:    "/assets/logo/logo-colored.png",
+  logoWhite:      "/assets/logo/logo-white.png",
+  logoRecColored: "/assets/logo/logo-rec-colored.png",
+  logoRecWhite:   "/assets/logo/logo-rec-white.png",
+
+  // ── Articles (Pexels — swappable) ────────────────────────────
   articles: {
     "diabetes-meningkat-pesat-di-dunia-indonesia-masuk-dalam-daftar-teratas-penderita":
-      P(6942070, 800, 500), // diabetes / health
+      P(6942070),
     "memahami-enzim-pencernaan-pentingnya-dan-cara-menjaganya":
-      P(20689436, 800, 500), // herbs / digestion
+      P(20689436),
     "diabetes-dan-pengaruhnya-pada-penglihatan-memahami-risiko-dan-pencegahan":
-      P(11423202, 800, 500), // diabetes / eyes
+      P(11423202),
     "terungkap-gaya-hidup-tak-sehat-picu-tingginya-kasus-diabetes-di-yogyakarta":
-      P(6942016, 800, 500), // unhealthy food / lifestyle
+      P(6942016),
     "obesitas-ancaman-kesehatan-global-yang-terus-meningkat":
-      P(6633815, 800, 500), // healthy active lifestyle
+      P(6633815),
     "mengatasi-konstipasi-gejala-penyebab-dan-solusinya":
-      P(20689437, 800, 500), // herbs / natural remedies
+      P(20689437),
     "ultraprocessed-food-dan-diabetes-ancaman-tersembunyi-bagi-kesehatan":
-      P(11743787, 800, 500), // processed food / health
+      P(11743787),
     "cuci-darah-usia-muda-fenomena-yang-mengkhawatirkan-dan-cara-mengatasinya":
-      P(7088493, 800, 500), // medical / health checkup
+      P(7088493),
     "sisi-negatif-positif-dari-prediabetes":
-      P(11337257, 800, 500), // blood sugar / diabetes
+      P(11337257),
     "meditasi-dapat-membantu-mengatasi-insomnia":
-      P(8410726, 800, 500), // meditation / sleep
+      P(8410726),
     "mengatasi-insomnia-dengan-yoga":
-      P(8410719, 800, 500), // yoga / rest
+      P(8410719),
     "gaya-hidup-berperan-dalam-penularan-diabetes":
-      P(7031709, 800, 500), // lifestyle / healthy habits
+      P(7031709),
     "pengobatan-holistik-apakah-hanya-tentang-herbal-makanan-sehat":
-      P(20689446, 800, 500), // holistic herbs / natural medicine
+      P(20689446),
   } as Record<string, string>,
 };

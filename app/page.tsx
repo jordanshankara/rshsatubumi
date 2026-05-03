@@ -45,7 +45,7 @@ const services = [
       </svg>
     ),
     title: "7 Hari Menuju Sehat",
-    badge: "Program Ekslusif",
+    badge: "Program Eksklusif",
     desc: "Detoks alami, pola makan bergizi, meditasi, dan aktivitas fisik untuk penyembuhan tubuh dan pikiran secara holistik.",
     img: images.service7Hari,
   },

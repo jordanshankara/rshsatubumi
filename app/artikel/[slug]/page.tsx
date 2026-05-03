@@ -96,7 +96,7 @@ export default async function ArticlePage({
       )}
 
       {/* Header */}
-      <section className="gradient-hero relative overflow-hidden py-16 px-4">
+      <section className="relative overflow-hidden py-16 px-4" style={{ background: "linear-gradient(135deg, #b7e1c4 0%, #d4edda 35%, #e8f5e9 65%, #f1f8e9 100%)" }}>
         <div className="blob absolute -top-20 right-0 w-96 h-96 bg-green-300/35" />
         <div className="max-w-3xl mx-auto relative">
           <Link

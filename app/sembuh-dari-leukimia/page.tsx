@@ -103,9 +103,9 @@ export default function SembuhDariLeukimiaPage() {
   return (
     <>
       {/* Header */}
-      <section className="relative overflow-hidden py-32 px-4 text-center">
-        <Image src={images.sembuhHeader} alt="Sembuh dari Leukimia" fill className="object-cover object-center" priority />
-        <div className="absolute inset-0 bg-gradient-to-b from-green-950/80 via-green-900/70 to-green-950/85" />
+      <section className="relative overflow-hidden py-28 px-4 text-center">
+        <Image src={images.greenHeader} alt="" fill className="object-cover object-center" priority />
+        <div className="absolute inset-0 bg-gradient-to-b from-green-950/75 via-green-900/65 to-green-950/80" />
         <div className="relative z-10">
           <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">Anand Krishna</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white">Sembuh dari Leukimia</h1>

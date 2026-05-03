@@ -5,21 +5,21 @@ import { images } from "@/lib/images";
 
 const WA_LINK = "https://wa.me/628166772250";
 
-const dewanPenasihat = [
-  { name: "dr. Danny Wiradharma, S.H., M.S.", role: "Ketua Dewan Penasihat", specialty: "Ahli Imunologi" },
-  { name: "dr. Made Arya Wardhana, MARS", role: "Anggota Dewan Penasihat", specialty: "Dokter Umum" },
-  { name: "Dr. dr. Lili Indrawati, M. Kes.", role: "Anggota Dewan Penasihat", specialty: "Doktor Ilmu Gizi FKUI" },
-  { name: "dr. Jeumpa Fitri", role: "Anggota Dewan Penasihat", specialty: "Dokter Umum" },
+const timTerapis = [
+  { name: "Mikael Budi Setiawan, MD", role: "Dokter Naturopati, Fasilitator Meditasi", exp: "Pengalaman lebih dari 15 tahun", img: images.terapis.michael },
+  { name: "Tanti Meilyawati, S.E.", role: "Certified Yoga Acharya", exp: "Pengalaman lebih dari 15 tahun", img: images.terapis.tanti },
+  { name: "Liny Tjeris, BA", role: "Master Divya Aushadh (Neo Zen Reiki)", exp: "Pengalaman lebih dari 20 tahun", img: images.terapis.liny },
+  { name: "Dra. Dewi Juniarti, Psi", role: "Psikolog", exp: "Pengalaman lebih dari 20 tahun", img: images.terapis.dewi },
+  { name: "Ismoyo Palgunadi, S.Sos", role: "Pakar Ayurveda", exp: "Pengalaman lebih dari 18 tahun", img: images.terapis.ismoyo },
+  { name: "Wito, S.Kom.", role: "Certified Acupressure Therapist", exp: "", img: images.terapis.wito },
+  { name: "Muslihah, S.Hi", role: "Certified Acupressure Therapist", exp: "", img: images.terapis.muslihah },
 ];
 
-const timTerapis = [
-  { name: "Liny Tjeris, BA", role: "Master Divya Aushadh (Neo Zen Reiki)", exp: "Pengalaman lebih dari 20 tahun" },
-  { name: "Tanti Meilyawati, S.E.", role: "Certified Yoga Acharya", exp: "Pengalaman lebih dari 15 tahun" },
-  { name: "Dra. Dewi Juniarti, Psi", role: "Psikolog", exp: "Pengalaman lebih dari 20 tahun" },
-  { name: "Mikael Budi Setiawan, S.T.", role: "Praktisi dan Fasilitator Meditasi", exp: "Pengalaman lebih dari 15 tahun" },
-  { name: "Wito, S.Kom.", role: "Certified Acupressure Therapist", exp: "" },
-  { name: "Ismoyo Palgunadi, S.Sos", role: "Pakar Ayurveda", exp: "Pengalaman lebih dari 18 tahun" },
-  { name: "Muslihah, S.Hi", role: "Certified Acupressure Therapist", exp: "" },
+const dewanPengawas = [
+  { name: "dr. Danny Wiradharma, S.H., M.S.", role: "Ketua Dewan Pengawas", specialty: "Ahli Imunologi", img: images.doctors.danny },
+  { name: "dr. Made Arya Wardhana, MARS", role: "Anggota Dewan Pengawas", specialty: "Dokter Umum", img: images.doctors.made },
+  { name: "Dr. dr. Lili Indrawati, M. Kes.", role: "Anggota Dewan Pengawas", specialty: "Doktor Ilmu Gizi FKUI", img: images.doctors.lili },
+  { name: "dr. Jeumpa Fitri", role: "Anggota Dewan Pengawas", specialty: "Dokter Umum", img: images.doctors.jeumpa },
 ];
 
 const testimoni = [
@@ -46,16 +46,16 @@ const testimoni = [
 export default function TentangKamiPage() {
   return (
     <>
-      {/* Header with background image */}
+      {/* Header with green background */}
       <section className="relative overflow-hidden py-28 px-4 text-center">
         <Image
-          src={images.tentangFacility}
-          alt="RSH Satu Bumi"
+          src={images.greenHeader}
+          alt=""
           fill
           className="object-cover object-center"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-green-950/80 via-green-900/70 to-green-950/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-green-950/75 via-green-900/65 to-green-950/80" />
         <div className="relative z-10">
           <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">About Us</span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">Tentang Kami</h1>
@@ -71,7 +71,7 @@ export default function TentangKamiPage() {
             <h2 className="text-2xl font-bold text-[#0d3d1a] mb-2">
               Selamat Datang di Rumah Sehat Holistik Satu Bumi
             </h2>
-            <p className="text-[#1a6b2f] text-sm font-medium mb-6">(Dibawah Naungan Yayasan Manusia Sehat)</p>
+            <p className="text-[#1a6b2f] text-sm font-medium mb-6">(Dibawah Naungan Yayasan Manusia Sehat Anand Krishna)</p>
             <div className="space-y-4 text-gray-700 leading-relaxed text-sm">
               <p>
                 Rumah Sehat Holistik (RSH) Satu Bumi adalah Pusat Kesehatan berbasis terapi/usada dan pelatihan tradisional yang berlokasi di Jl. Raya Bukit Pelangi Km. 2, Gadog, Ciawi – Bogor, didirikan atas prakarsa Bapak Anand Krishna dan terinspirasi oleh Mā Archanā (Maya Safira Muchtar) yang mendedikasikan seluruh hidupnya untuk menghidupkan kembali ilmu-ilmu Usada Kuno yang masih sangat relevan.
@@ -122,35 +122,9 @@ export default function TentangKamiPage() {
         </div>
       </section>
 
-      {/* Dewan Penasihat */}
+      {/* Tim Terapis — ABOVE Dewan Pengawas */}
       <section className="py-20 px-4 bg-white relative overflow-hidden">
         <div className="blob absolute top-10 right-10 w-80 h-80 bg-green-100/60" />
-        <div className="max-w-6xl mx-auto relative">
-          <div className="text-center mb-12">
-            <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">TIM AHLI</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#0d3d1a] mb-3">Dewan Penasihat</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto text-sm">
-              Mewujudkan kesejahteraan dan kebahagiaan sejati dengan dukungan para Pakar Kesehatan melalui pendekatan holistik bagi Body, Mind, dan Soul
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {dewanPenasihat.map((d, i) => (
-              <div key={i} className="glass-card rounded-2xl p-6 text-center hover:-translate-y-1 transition-transform">
-                <div className="flex justify-center mb-4">
-                  <Avatar name={d.name} size={64} />
-                </div>
-                <h4 className="font-bold text-[#0d3d1a] text-sm mb-1 leading-tight">{d.name}</h4>
-                <p className="text-[#1a6b2f] text-xs font-semibold mb-1">{d.role}</p>
-                <p className="text-gray-500 text-xs">{d.specialty}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Tim Terapis */}
-      <section className="py-20 px-4 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #e8f5e9 0%, #f0fff4 100%)" }}>
-        <div className="blob absolute bottom-0 right-0 w-72 h-72 bg-green-200/40" />
         <div className="max-w-6xl mx-auto relative">
           <div className="text-center mb-12">
             <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">TIM TERAPIS</span>
@@ -161,7 +135,9 @@ export default function TentangKamiPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {timTerapis.map((t, i) => (
               <div key={i} className="glass-card rounded-2xl p-6 hover:-translate-y-1 transition-transform flex gap-4 items-start">
-                <Avatar name={t.name} size={52} className="flex-shrink-0" />
+                <div className="relative w-14 h-14 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-[#52c273]/40">
+                  <Image src={t.img} alt={t.name} fill className="object-cover object-top" />
+                </div>
                 <div>
                   <h4 className="font-bold text-[#0d3d1a] mb-0.5 text-sm">{t.name}</h4>
                   <p className="text-[#1a6b2f] text-xs font-semibold mb-1">{t.role}</p>
@@ -174,6 +150,32 @@ export default function TentangKamiPage() {
                     </p>
                   )}
                 </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Dewan Pengawas */}
+      <section className="py-20 px-4 relative overflow-hidden" style={{ background: "linear-gradient(135deg, #e8f5e9 0%, #f0fff4 100%)" }}>
+        <div className="blob absolute bottom-0 right-0 w-72 h-72 bg-green-200/40" />
+        <div className="max-w-6xl mx-auto relative">
+          <div className="text-center mb-12">
+            <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">TIM AHLI</span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0d3d1a] mb-3">Dewan Pengawas</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto text-sm">
+              Mewujudkan kesejahteraan dan kebahagiaan sejati dengan dukungan para Pakar Kesehatan melalui pendekatan holistik bagi Body, Mind, dan Soul
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {dewanPengawas.map((d, i) => (
+              <div key={i} className="glass-card rounded-2xl p-6 text-center hover:-translate-y-1 transition-transform">
+                <div className="relative w-20 h-20 rounded-full overflow-hidden mx-auto mb-4 ring-2 ring-[#52c273]/40">
+                  <Image src={d.img} alt={d.name} fill className="object-cover object-top" />
+                </div>
+                <h4 className="font-bold text-[#0d3d1a] text-sm mb-1 leading-tight">{d.name}</h4>
+                <p className="text-[#1a6b2f] text-xs font-semibold mb-1">{d.role}</p>
+                <p className="text-gray-500 text-xs">{d.specialty}</p>
               </div>
             ))}
           </div>

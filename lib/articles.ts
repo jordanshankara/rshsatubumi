@@ -17,7 +17,7 @@ export const articles: Article[] = [
     title: "Diabetes Meningkat Pesat di Dunia, Indonesia Masuk dalam Daftar Teratas Penderita",
     date: "15 November 2024",
     dateISO: "2024-11-15",
-    categories: ["Uncategorized"],
+    categories: ["Diabetes", "Gaya Hidup Sehat"],
     author: "jiwan",
     excerpt: "Jumlah penderita diabetes di dunia terus meningkat dengan cepat. Berdasarkan analisis global yang diterbitkan di jurnal The Lancet menjelang Hari Diabetes Sedunia, jumlah total orang dewasa yang menderita diabetes tipe 1 atau tipe 2 di dunia telah mencapai lebih dari 828 juta orang.",
     content: [
@@ -54,7 +54,7 @@ export const articles: Article[] = [
     title: "Memahami Enzim Pencernaan: Pentingnya dan Cara Menjaganya",
     date: "8 Oktober 2024",
     dateISO: "2024-10-08",
-    categories: ["Uncategorized"],
+    categories: ["Kesehatan Pencernaan", "Gaya Hidup Sehat"],
     author: "jiwan",
     excerpt: "Dalam keseharian, kita sering menikmati berbagai macam makanan tanpa menyadari betapa pentingnya enzim pencernaan dalam proses tersebut. Enzim pencernaan adalah protein yang diproduksi secara alami oleh tubuh untuk membantu memecah makanan menjadi nutrisi yang dapat diserap dan digunakan oleh tubuh.",
     content: [
@@ -81,7 +81,7 @@ export const articles: Article[] = [
     title: "Diabetes dan Pengaruhnya pada Penglihatan: Memahami Risiko dan Pencegahan",
     date: "4 Oktober 2024",
     dateISO: "2024-10-04",
-    categories: ["Uncategorized"],
+    categories: ["Diabetes"],
     author: "jiwan",
     excerpt: "Diabetes tidak hanya berdampak pada kadar gula darah seseorang, tetapi juga dapat menyebabkan berbagai masalah pada kesehatan mata. Diabetic eye disease adalah istilah untuk sekelompok gangguan mata yang dapat dialami oleh penderita diabetes.",
     content: [
@@ -104,7 +104,7 @@ export const articles: Article[] = [
     title: "Terungkap! Gaya Hidup Tak Sehat Picu Tingginya Kasus Diabetes di Yogyakarta",
     date: "10 September 2024",
     dateISO: "2024-09-10",
-    categories: ["Uncategorized"],
+    categories: ["Diabetes", "Gaya Hidup Sehat"],
     author: "jiwan",
     excerpt: "Diabetes melitus terus menjadi salah satu penyakit tidak menular (PTM) yang paling mengkhawatirkan di Indonesia, dan Kota Yogyakarta tidak luput dari fenomena ini. Berdasarkan data terbaru dari Dinas Kesehatan Kota Yogyakarta, prevalensi diabetes di kota ini telah mencapai angka 4,9 persen pada akhir tahun 2023.",
     content: [
@@ -128,7 +128,7 @@ export const articles: Article[] = [
     title: "Obesitas: Ancaman Kesehatan Global yang Terus Meningkat",
     date: "9 Agustus 2024",
     dateISO: "2024-08-09",
-    categories: ["Diabetes", "obesitas"],
+    categories: ["Obesitas", "Gaya Hidup Sehat"],
     author: "jiwan",
     excerpt: "Obesitas telah menjadi salah satu masalah kesehatan utama di seluruh dunia, dengan prevalensi yang terus meningkat dari tahun ke tahun. Menurut studi terbaru yang dipublikasikan oleh The Lancet, lebih dari 1 miliar orang di seluruh dunia hidup dengan obesitas pada tahun 2022.",
     content: [
@@ -159,7 +159,7 @@ export const articles: Article[] = [
     title: "Mengatasi Konstipasi: Gejala, Penyebab, dan Solusinya",
     date: "7 Agustus 2024",
     dateISO: "2024-08-07",
-    categories: ["Constipation"],
+    categories: ["Kesehatan Pencernaan"],
     author: "jiwan",
     excerpt: "Konstipasi adalah kondisi umum yang sering kali mengganggu kenyamanan dan kualitas hidup. Banyak orang mengalami konstipasi dari waktu ke waktu, tetapi ketika menjadi kronis, dapat menjadi masalah yang serius.",
     content: [
@@ -209,7 +209,7 @@ export const articles: Article[] = [
     title: "Ultraprocessed Food dan Diabetes: Ancaman Tersembunyi bagi Kesehatan",
     date: "30 Juli 2024",
     dateISO: "2024-07-30",
-    categories: ["Diabetes", "Holistic Healthcare"],
+    categories: ["Diabetes", "Nutrisi"],
     author: "jiwan",
     excerpt: "Kita semua suka makanan yang praktis dan lezat, tetapi apakah kita sadar akan bahaya di balik makanan ultraprocessed? Makanan ultraprocessed telah menjadi bagian tak terpisahkan dari kehidupan modern kita.",
     content: [
@@ -239,7 +239,7 @@ export const articles: Article[] = [
     title: "Cuci Darah Usia Muda: Fenomena yang Mengkhawatirkan dan Cara Mengatasinya",
     date: "11 Juli 2024",
     dateISO: "2024-07-11",
-    categories: ["Diabetes"],
+    categories: ["Kesehatan Ginjal", "Gaya Hidup Sehat"],
     author: "jiwan",
     excerpt: "Dalam beberapa tahun terakhir, kasus gagal ginjal kronis yang membutuhkan cuci darah semakin banyak terjadi pada usia produktif dan bahkan anak-anak. Fenomena ini menunjukkan bahwa gagal ginjal tidak hanya menyerang orang lanjut usia.",
     content: [
@@ -275,7 +275,7 @@ export const articles: Article[] = [
     title: "Sisi Negatif & Positif dari PreDiabetes",
     date: "5 Juli 2024",
     dateISO: "2024-07-05",
-    categories: ["Diabetes"],
+    categories: ["Diabetes", "Gaya Hidup Sehat"],
     author: "jiwan",
     excerpt: "Prediabetes adalah kondisi kesehatan yang sering kali luput dari perhatian namun memiliki implikasi serius bagi masa depan kesehatan seseorang. Kondisi ini ditandai dengan kadar gula darah yang lebih tinggi dari normal, tetapi belum cukup tinggi untuk didiagnosis sebagai diabetes tipe 2.",
     content: [
@@ -294,7 +294,7 @@ export const articles: Article[] = [
     title: "Meditasi Dapat Membantu Mengatasi Insomnia",
     date: "27 Juni 2024",
     dateISO: "2024-06-27",
-    categories: ["Insomnia"],
+    categories: ["Meditasi & Yoga", "Insomnia"],
     author: "jiwan",
     excerpt: "Meditasi telah dipraktikkan selama ribuan tahun, baik untuk pencerahan spiritual maupun manfaat kesehatan lainnya. Salah satu manfaat signifikan dari meditasi adalah kemampuannya untuk membantu meningkatkan kualitas tidur.",
     content: [
@@ -325,7 +325,7 @@ export const articles: Article[] = [
     title: "Mengatasi Insomnia dengan Yoga",
     date: "25 Juni 2024",
     dateISO: "2024-06-25",
-    categories: ["Insomnia"],
+    categories: ["Meditasi & Yoga", "Insomnia"],
     author: "jiwan",
     excerpt: "Insomnia adalah gangguan tidur yang sering kali mengganggu banyak orang, mempengaruhi kualitas hidup mereka secara keseluruhan. Salah satu cara alami dan efektif untuk mengatasi insomnia adalah melalui praktik yoga.",
     content: [
@@ -356,7 +356,7 @@ export const articles: Article[] = [
     title: "Gaya Hidup Berperan dalam Penularan Diabetes",
     date: "25 Juni 2024",
     dateISO: "2024-06-25",
-    categories: ["Diabetes"],
+    categories: ["Diabetes", "Gaya Hidup Sehat"],
     author: "jiwan",
     excerpt: "Seringkali, ketika kita berbicara tentang diabetes, perhatian utama tertuju pada faktor genetik. Namun, meskipun genetik memainkan peran dalam predisposisi terhadap diabetes, gaya hidup keluarga memiliki dampak yang lebih signifikan.",
     content: [
@@ -395,7 +395,7 @@ export const articles: Article[] = [
     title: "Pengobatan Holistik Apakah Hanya Tentang Herbal & Makanan Sehat?",
     date: "25 Juni 2024",
     dateISO: "2024-06-25",
-    categories: ["Holistic Healthcare"],
+    categories: ["Pengobatan Holistik"],
     author: "jiwan",
     excerpt: "Apa yang terbayang oleh Anda pertama kali ketika mendengar kata pengobatan holistik? Apakah jamu? Makanan sehat? Rempah-rempah? Tidak salah, namun belum tepat sepenuhnya. Pengobatan holistik lebih luas dari itu, mencakup semua lapisan manusia seutuhnya.",
     content: [
