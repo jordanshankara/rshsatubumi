@@ -99,29 +99,28 @@ export default function KontakPage() {
 
             {/* Right: Map + CTA */}
             <div className="space-y-6">
-              {/* Map Placeholder */}
-              <div className="glass-card rounded-2xl overflow-hidden h-64 flex items-center justify-center relative">
-                <div className="blob absolute -top-10 -right-10 w-40 h-40 bg-green-200/50" />
-                <div className="relative text-center text-[#1a6b2f] px-6">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#1a6b2f] to-[#52c273] flex items-center justify-center mx-auto mb-3 shadow-[0_4px_12px_rgba(26,107,47,0.3)]">
-                    <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  </div>
-                  <p className="font-semibold text-[#0d3d1a] text-lg">Rumah Sehat Holistik Satu Bumi</p>
-                  <p className="text-sm text-gray-500 mt-1">Jl. Raya Bukit Pelangi Km. 2</p>
-                  <p className="text-sm text-gray-500">Gadog Ciawi – Bogor</p>
-                  <a
-                    href="https://maps.google.com/?q=Gadog+Ciawi+Bogor"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block mt-3 text-sm font-semibold text-[#f97316] hover:underline"
-                  >
-                    Buka di Google Maps →
-                  </a>
-                </div>
+              {/* Google Maps */}
+              <div className="rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(13,61,26,0.12)]">
+                <iframe
+                  src="https://maps.google.com/maps?q=Jl.+Raya+Bukit+Pelangi+Km.+2+Gadog+Ciawi+Bogor&output=embed"
+                  width="100%"
+                  height="300"
+                  loading="lazy"
+                  className="border-0 block"
+                  title="Lokasi RSH Satu Bumi"
+                />
               </div>
+              <a
+                href="https://maps.google.com/?q=Jl.+Raya+Bukit+Pelangi+Km.+2+Gadog+Ciawi+Bogor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1a6b2f] hover:text-[#f97316] transition-colors"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                Buka di Google Maps
+              </a>
 
               {/* WA CTA */}
               <div className="relative overflow-hidden rounded-2xl p-8 text-white text-center" style={{ background: "linear-gradient(135deg, #0d3d1a, #1a6b2f)" }}>
