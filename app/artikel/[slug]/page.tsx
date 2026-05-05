@@ -138,7 +138,7 @@ export default async function ArticlePage({
               Ingin berkonsultasi lebih lanjut? Hubungi kami sekarang.
             </p>
             <a
-              href="https://wa.me/628166772250"
+              href="http://api.whatsapp.com/send?phone=62816677225"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-[#f97316] text-white font-semibold rounded-xl hover:bg-[#ea6d0a] transition-all shadow-[0_4px_12px_rgba(249,115,22,0.35)]"

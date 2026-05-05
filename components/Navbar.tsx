@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-const WA_LINK = "https://wa.me/628166772250";
+const WA_LINK = "http://api.whatsapp.com/send?phone=62816677225";
 
 const navItems = [
   { label: "Beranda", href: "/" },

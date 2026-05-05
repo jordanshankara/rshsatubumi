@@ -68,6 +68,33 @@ export default function AnandKrishnaPage() {
             </div>
           </div>
 
+          {/* Buku */}
+          <div className="glass-card rounded-2xl p-6 sm:p-8 mb-6">
+            <h3 className="text-lg font-bold text-[#0d3d1a] mb-2">Karya Buku</h3>
+            <p className="text-gray-500 text-sm mb-5">Lebih dari 170 judul buku yang telah dibaca jutaan orang.</p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-5">
+              {[
+                { img: "/assets/buku/neo-self.jpg", title: "Neo Self Empowerment", href: "https://www.booksindonesia.com/produk/anandas-neo-self-empowerment-seni-memberdaya-diri-bagi-orang-modern/" },
+                { img: "/assets/buku/kundalini-yoga.jpg", title: "Kundalini Yoga", href: "https://www.booksindonesia.com/produk/kundalini-yoga-dalam-hidup-sehari-hari/" },
+                { img: "/assets/buku/yoga-sutra.jpg", title: "Yoga Sutra Patanjali", href: "https://www.booksindonesia.com/produk/yoga-sutra-patanjali-bagi-orang-modern-2/" },
+                { img: "/assets/buku/science-fear.jpg", title: "The Science of Fear Management", href: "https://www.booksindonesia.com/produk/the-science-of-fear-management-the-art-of-being-happy-2/" },
+              ].map((buku) => (
+                <a key={buku.title} href={buku.href} target="_blank" rel="noopener noreferrer"
+                  className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group block">
+                  <Image src={buku.img} alt={buku.title} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
+                </a>
+              ))}
+            </div>
+            <a
+              href="https://www.booksindonesia.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block px-6 py-2.5 bg-[#1a6b2f] text-white font-semibold rounded-xl hover:bg-[#0d3d1a] transition-all text-sm shadow-[0_4px_12px_rgba(26,107,47,0.3)]"
+            >
+              Selengkapnya →
+            </a>
+          </div>
+
           {/* Links */}
           <div className="glass-card rounded-2xl p-6 sm:p-8 mb-6">
             <h3 className="text-lg font-bold text-[#0d3d1a] mb-5">Tautan Terkait</h3>
