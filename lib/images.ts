@@ -18,7 +18,7 @@ export const images = {
   service7Hari: "/assets/latihan/yoga.jpg",
 
   // ── Founders ─────────────────────────────────────────────────
-  anandKrishna: "/assets/founder/guruji.png",
+  anandKrishna: "/assets/founder/guruji.webp",
   maArchana:    "/assets/founder/ma.jpg",
 
   // ── Facility / Pages ─────────────────────────────────────────
@@ -30,12 +30,12 @@ export const images = {
     danny:  "/assets/doctor/dokter-danny.jpg",
     made:   "/assets/doctor/dokter-made.jpg",
     lili:   "/assets/doctor/dokter-lili.jpg",
-    jeumpa: "/assets/doctor/dokter-jeumpa.png",
+    jeumpa: "/assets/doctor/dokter-jeumpa.jpg",
   },
 
   // ── Terapis ───────────────────────────────────────────────────
   terapis: {
-    michael:  "/assets/terapis/terapis-michael.png",
+    michael:  "/assets/terapis/terapis-michael.webp",
     tanti:    "/assets/terapis/terapis-tanti.jpg",
     liny:     "/assets/terapis/terapis-liny.jpg",
     dewi:     "/assets/terapis/terapis-dewi.jpg",

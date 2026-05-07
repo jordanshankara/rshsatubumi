@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { images } from "@/lib/images";
+import YoutubeEmbed from "@/components/YoutubeEmbed";
 
 const sections = [
   {
@@ -112,13 +113,22 @@ export default function SembuhDariLeukimiaPage() {
         </div>
       </section>
 
-      {/* Intro */}
+      {/* Intro + Video */}
       <section className="py-10 px-4 bg-white">
         <div className="max-w-4xl mx-auto">
-          <div className="glass-card rounded-2xl p-6 sm:p-8 text-center">
-            <p className="text-lg text-gray-600 leading-relaxed italic">
-              Kisah nyata perjalanan Anand Krishna menghadapi leukemia dan menemukan makna sejati dari kesehatan holistik — sebuah perjalanan yang menginspirasi lahirnya Rumah Sehat Holistik Satu Bumi.
-            </p>
+          <div className="glass-card rounded-2xl overflow-hidden">
+            {/* YouTube embed with custom thumbnail */}
+            <YoutubeEmbed
+              videoId="mxEuf8Y5NqY"
+              thumbnail="/assets/thumbnail-leukemia.jpg"
+              title="Kisah Nyata Sembuh dari Leukemia (Kanker Darah) dengan Meditasi/Yoga — Anand Krishna"
+            />
+            {/* Caption */}
+            <div className="p-6 sm:p-8 text-center">
+              <p className="text-lg text-gray-600 leading-relaxed italic">
+                Kisah nyata perjalanan Anand Krishna menghadapi leukemia dan menemukan makna sejati dari kesehatan holistik — sebuah perjalanan yang menginspirasi lahirnya Rumah Sehat Holistik Satu Bumi.
+              </p>
+            </div>
           </div>
         </div>
       </section>

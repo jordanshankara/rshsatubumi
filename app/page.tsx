@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { images } from "@/lib/images";
 
-const WA_LINK = "https://wa.me/628166772250";
+const WA_LINK = "http://api.whatsapp.com/send?phone=62816677225";
 
 const services = [
   {
@@ -23,7 +23,7 @@ const services = [
       </svg>
     ),
     title: "Divya Aushadh",
-    badge: "Neo Zen Reiki",
+    badge: "Terapi Energi Alam",
     desc: "Pengobatan menggunakan energi alam untuk meningkatkan aliran energi ke seluruh tubuh dan membantu proses penyembuhan alami.",
     img: images.serviceDivya,
   },
@@ -34,7 +34,7 @@ const services = [
       </svg>
     ),
     title: "Sehat dalam Sekejap",
-    badge: "Program Cepat",
+    badge: "Program Instan",
     desc: "Teknik detoksifikasi, pola makan sehat, dan keseimbangan tubuh-pikiran yang mudah diterapkan dalam waktu singkat.",
     img: images.serviceSehat,
   },
@@ -53,7 +53,7 @@ const services = [
 
 const stats = [
   { value: "GRATIS", label: "Konsultasi Perdana" },
-  { value: "15+", label: "Tahun Pengalaman" },
+  { value: "18+", label: "Tahun Pengalaman" },
   { value: "1000+", label: "Pasien Terlayani" },
   { value: "95%", label: "Tingkat Kepuasan" },
 ];
@@ -138,7 +138,7 @@ export default function HomePage() {
                 {/* Floating stat chips */}
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    { val: "15+", label: "Tahun" },
+                    { val: "18+", label: "Tahun" },
                     { val: "1000+", label: "Pasien" },
                     { val: "95%", label: "Puas" },
                   ].map((s) => (
@@ -209,7 +209,7 @@ export default function HomePage() {
               {/* Glass stats overlay at bottom */}
               <div className="absolute bottom-4 left-4 right-4 grid grid-cols-2 gap-3">
                 {[
-                  { num: "15+", label: "Tahun Pengalaman" },
+                  { num: "18+", label: "Tahun Pengalaman" },
                   { num: "1000+", label: "Pasien Terlayani" },
                 ].map((s) => (
                   <div key={s.label} className="bg-white/20 backdrop-blur-md rounded-xl p-3 border border-white/30">
@@ -230,7 +230,7 @@ export default function HomePage() {
               </p>
               <ul className="space-y-3 mb-8">
                 {[
-                  "Terapis Berpengalaman (>15 tahun)",
+                  "Terapis Berpengalaman (>18 tahun)",
                   "Pelayanan Nyaman & Berkualitas",
                   "Pendekatan Holistik Alami",
                   "Staf yang Ramah & Profesional",
@@ -273,9 +273,9 @@ export default function HomePage() {
 
         <div className="max-w-7xl mx-auto relative">
           <div className="text-center mb-12">
-            <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold">SERVICES</span>
+            <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold">Layanan terapi kami</span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#0d3d1a] mt-2 mb-3">
-              Layanan Pengobatan Kami
+              Metode Pemulihan Holistik
             </h2>
             <p className="text-gray-600 max-w-xl mx-auto text-sm">
               Kami menghadirkan berbagai metode penyembuhan holistik yang telah terbukti memberikan manfaat nyata
@@ -360,7 +360,7 @@ export default function HomePage() {
                     Terapis Berpengalaman &amp; Bersertifikasi
                   </h2>
                   <p className="text-green-200 mb-6 leading-relaxed text-sm">
-                    Tim terapis kami memiliki pengalaman lebih dari 8–20 tahun dengan sertifikasi resmi. Berkomitmen penuh untuk kesehatan holistik Anda.
+                    Tim terapis kami memiliki pengalaman lebih dari 18 tahun dengan sertifikasi resmi. Berkomitmen penuh untuk kesehatan holistik Anda.
                   </p>
                   <Link
                     href="/tentang-kami"
@@ -406,14 +406,31 @@ export default function HomePage() {
       {/* BUKU SECTION */}
       <section className="relative py-16 px-4 overflow-hidden" style={{ background: "linear-gradient(135deg, #e8f5e9 0%, #d4edda 100%)" }}>
         <div className="blob absolute top-0 right-0 w-64 h-64 bg-green-300/30" />
-        <div className="max-w-4xl mx-auto text-center relative">
+        <div className="max-w-5xl mx-auto text-center relative">
           <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">INSPIRASI</span>
           <h2 className="text-2xl sm:text-3xl font-bold text-[#0d3d1a] mb-4">
-            Buku Meditasi, Yoga &amp; Kesehatan Holistik Karya Anand Krishna
+            Buku Kesehatan Holistik — Karya Bapak Anand Krishna
           </h2>
           <p className="text-gray-600 mb-8 max-w-xl mx-auto text-sm">
             Lebih dari 170 judul buku tentang meditasi, yoga, dan pengembangan diri yang telah dibaca jutaan orang.
           </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+            {[
+              { img: "/assets/buku/neo-self.jpg", title: "Neo Self Empowerment" },
+              { img: "/assets/buku/kundalini-yoga.jpg", title: "Kundalini Yoga" },
+              { img: "/assets/buku/yoga-sutra.jpg", title: "Yoga Sutra Patanjali" },
+              { img: "/assets/buku/science-fear.jpg", title: "The Science of Fear Management" },
+            ].map((buku) => (
+              <div key={buku.title} className="relative aspect-[3/4] rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group">
+                <Image
+                  src={buku.img}
+                  alt={buku.title}
+                  fill
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            ))}
+          </div>
           <Link
             href="/anand-krishna"
             className="inline-block px-8 py-3.5 bg-[#1a6b2f] text-white font-semibold rounded-xl hover:bg-[#0d3d1a] transition-all shadow-[0_4px_16px_rgba(26,107,47,0.3)] hover:-translate-y-0.5"

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { images } from "@/lib/images";
 
-const WA_LINK = "https://wa.me/628166772250";
+const WA_LINK = "http://api.whatsapp.com/send?phone=62816677225";
 
 export default function KontakPage() {
   return (
@@ -37,8 +37,8 @@ export default function KontakPage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-[#0d3d1a] mb-1">Alamat</h3>
-                    <p className="text-gray-600 text-sm">Jl. Raya Bukit Pelangi Km. 2</p>
-                    <p className="text-gray-600 text-sm">Gadog Ciawi – Bogor</p>
+                    <p className="text-gray-600 text-sm">Jl. Bukit Pelangi KM 2,</p>
+                    <p className="text-gray-600 text-sm">Gn. Geulis, Sukaraja, Bogor</p>
                   </div>
                 </div>
 
@@ -122,7 +122,7 @@ export default function KontakPage() {
               {/* Google Maps — directions from Summarecon Bogor exit */}
               <div className="rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(13,61,26,0.12)]">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d31640.45744!2d106.848!3d-6.703!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x2e69c3b08f58d261%3A0x5027a76e352be40!2sSummarecon+Bogor!3m2!1d-6.5925!2d106.8106!4m5!1s0x2e6964dd20d61fcb%3A0x2e6fdac6a72a2c1f!2sRumah+Sehat+Holistik+Satu+Bumi%2C+Jl.+Raya+Bukit+Pelangi%2C+Gadog%2C+Kec.+Ciawi%2C+Bogor%2C+Jawa+Barat!3m2!1d-6.7027!2d106.8583!5e0!3m2!1sid!2sid!4v1"
+                  src="https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d15000!2d106.8571!3d-6.6284!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e0!4m5!1s0x2e69f353533c629f%3A0x5d02642a169bcff4!2sSummarecon+Bogor!3m2!1d-6.623145!2d106.8363691!4m5!1s0x2e69c9f6e29813dd%3A0x65263debe78cfe04!2sRumah+Sehat+Holistik+Satu+Bumi!3m2!1d-6.6335785!2d106.8778293!5e0!3m2!1sid!2sid!4v1"
                   width="100%"
                   height="320"
                   loading="lazy"
@@ -132,7 +132,7 @@ export default function KontakPage() {
                 />
               </div>
               <a
-                href="https://www.google.com/maps/dir/Summarecon+Bogor/Rumah+Sehat+Holistik+Satu+Bumi,+Jl.+Raya+Bukit+Pelangi,+Gadog,+Ciawi,+Bogor"
+                href="https://www.google.com/maps/dir/Summarecon+Bogor,+Jl.+Summarecon+Bogor+Boulevard+Utama,+Cibanon,+Kec.+Sukaraja,+Kabupaten+Bogor,+Jawa+Barat+13210/Rumah+Sehat+Holistik+Satu+Bumi,+Kp.+Bojong+Honje,+Gunung+Geulis,+Sukaraja,+Bogor+Regency"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1a6b2f] hover:text-[#f97316] transition-colors"

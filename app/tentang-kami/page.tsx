@@ -3,16 +3,16 @@ import Image from "next/image";
 import Avatar from "@/components/Avatar";
 import { images } from "@/lib/images";
 
-const WA_LINK = "https://wa.me/628166772250";
+const WA_LINK = "http://api.whatsapp.com/send?phone=62816677225";
 
 const timTerapis = [
-  { name: "Mikael Budi Setiawan, MD", role: "Dokter Naturopati, Fasilitator Meditasi", exp: "Pengalaman lebih dari 15 tahun", img: images.terapis.michael },
-  { name: "Tanti Meilyawati, S.E.", role: "Certified Yoga Acharya", exp: "Pengalaman lebih dari 15 tahun", img: images.terapis.tanti },
-  { name: "Liny Tjeris, BA", role: "Master Divya Aushadh (Neo Zen Reiki)", exp: "Pengalaman lebih dari 20 tahun", img: images.terapis.liny },
+  { name: "Mikael Budi Setiawan, MD", role: "Dokter Naturopati, Fasilitator Meditasi", exp: "Pengalaman lebih dari 18 tahun", img: images.terapis.michael },
+  { name: "Tanti Meilyawati, CYA", role: "Certified Yoga Acharya", exp: "Pengalaman lebih dari 18 tahun", img: images.terapis.tanti },
+  { name: "Liny Tjeris", role: "Master Divya Aushadh (Neo Zen Reiki)", exp: "Pengalaman lebih dari 20 tahun", img: images.terapis.liny },
   { name: "Dra. Dewi Juniarti, Psi", role: "Psikolog", exp: "Pengalaman lebih dari 20 tahun", img: images.terapis.dewi },
-  { name: "Ismoyo Palgunadi, S.Sos", role: "Pakar Ayurveda", exp: "Pengalaman lebih dari 18 tahun", img: images.terapis.ismoyo },
-  { name: "Wito, S.Kom.", role: "Certified Acupressure Therapist", exp: "", img: images.terapis.wito },
-  { name: "Muslihah, S.Hi", role: "Certified Acupressure Therapist", exp: "", img: images.terapis.muslihah },
+  { name: "Ismoyo Palgunadi", role: "Pakar Ayurveda", exp: "Pengalaman lebih dari 18 tahun", img: images.terapis.ismoyo },
+  { name: "Wito", role: "Certified Acupressure Therapist", exp: "", img: images.terapis.wito },
+  { name: "Muslihah", role: "Certified Acupressure Therapist", exp: "", img: images.terapis.muslihah },
 ];
 
 const dewanPengawas = [
@@ -129,7 +129,7 @@ export default function TentangKamiPage() {
           <div className="text-center mb-12">
             <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">TIM TERAPIS</span>
             <h2 className="text-2xl sm:text-3xl font-bold text-[#0d3d1a] mb-3">
-              Terapis Terampil dengan Pengalaman Belasan Tahun
+              Terapis Handal &amp; Terpercaya dengan Pengalaman Belasan Tahun
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

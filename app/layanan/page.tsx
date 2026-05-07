@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { images } from "@/lib/images";
 
-const WA_LINK = "https://wa.me/628166772250";
+const WA_LINK = "http://api.whatsapp.com/send?phone=62816677225";
 
 export default function LayananPage() {
   return (
@@ -12,8 +12,8 @@ export default function LayananPage() {
         <Image src={images.greenHeader} alt="" fill className="object-cover object-center" priority />
         <div className="absolute inset-0 bg-gradient-to-b from-green-950/75 via-green-900/65 to-green-950/80" />
         <div className="relative z-10">
-          <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">Services</span>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">Layanan Pengobatan Kami</h1>
+          <span className="text-[#f97316] uppercase tracking-widest text-xs font-bold block mb-3">Layanan terapi kami</span>
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3">Metode Pemulihan Holistik</h1>
           <p className="text-green-200 text-lg max-w-xl mx-auto">Pendekatan holistik yang menyentuh tubuh, pikiran &amp; jiwa</p>
         </div>
       </section>
@@ -46,13 +46,13 @@ export default function LayananPage() {
                 <Image src={images.serviceDivya} alt="Divya Aushadh" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-green-950/60 to-transparent" />
                 <span className="absolute top-3 left-3 bg-[#1a6b2f] text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">
-                  Energi Penyembuhan
+                  Terapi Energi Alam
                 </span>
               </div>
               <div className="p-8">
-                <h2 className="text-xl font-bold text-[#0d3d1a] mb-4">Divya Aushadh (Neo Zen Reiki)</h2>
+                <h2 className="text-xl font-bold text-[#0d3d1a] mb-4">Divya Aushadh (Terapi Energi Alam)</h2>
                 <p className="text-gray-600 leading-relaxed text-sm">
-                  Metode pengobatan menggunakan energi alam atau medan energi di sekitar tubuh untuk membantu meningkatkan aliran energi ke seluruh tubuh sehingga membantu proses penyembuhan alami.
+                  Metode terapi menggunakan energi alam atau medan energi di sekitar tubuh untuk membantu meningkatkan aliran energi ke seluruh tubuh sehingga membantu proses penyembuhan alami.
                 </p>
               </div>
             </div>
@@ -63,7 +63,7 @@ export default function LayananPage() {
                 <Image src={images.serviceSehat} alt="Sehat dalam Sekejap" fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-gradient-to-t from-green-950/60 to-transparent" />
                 <span className="absolute top-3 left-3 bg-[#f97316] text-white text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wide">
-                  Program Cepat
+                  Program Instan
                 </span>
               </div>
               <div className="p-8">
@@ -88,13 +88,13 @@ export default function LayananPage() {
         <div className="absolute inset-0 bg-gradient-to-r from-green-950/92 via-green-900/80 to-green-800/60" />
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <span className="inline-block bg-[#f97316] text-white text-sm font-bold px-5 py-2 rounded-full mb-6 uppercase tracking-wide shadow-[0_4px_12px_rgba(249,115,22,0.4)]">
-            PROGRAM EKSLUSIF!
+            PROGRAM PEMULIHAN EKSKLUSIF
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
             7 Hari Menuju Sehat<br />Raga &amp; Jiwa
           </h2>
           <p className="text-green-200 text-lg mb-4 leading-relaxed max-w-2xl mx-auto">
-            Program yang dirancang untuk membantu Anda mengubah gaya hidup menjadi sehat sejati dan seimbang. Selama 7 hari, Anda akan menjalani detoks alami, pola makan bergizi, meditasi, dan aktivitas fisik yang mendukung penyembuhan tubuh dan pikiran secara holistik.
+            Program yang dirancang untuk membantu Anda mengubah diri menjadi sehat dan seimbang. Selama 7 hari, Anda akan menjalani detoks alami, pola makan bergizi, Terapi Self Healing, dan aktivitas fisik yang mendukung penyembuhan tubuh dan pikiran secara holistik.
           </p>
           <div className="bg-white/10 backdrop-blur-md inline-flex px-6 py-3 rounded-2xl mt-2 border border-white/20">
             <p className="text-[#52c273] font-semibold text-lg italic">Your Luxury Healing Program</p>
@@ -132,19 +132,19 @@ export default function LayananPage() {
 
           <div className="glass-dark rounded-2xl p-6 mb-8 text-center">
             <p className="text-white font-semibold leading-relaxed">
-              Waspadalah — ini adalah pertanda awal <span className="text-[#f97316]">PENYAKIT AKIBAT GAYA HIDUP</span> seperti diabetes, hipertensi, obesitas, kolesterol tinggi dan insomnia!
+              Waspadalah — ini adalah pertanda awal <span className="text-yellow-300">PENYAKIT AKIBAT GAYA HIDUP</span> seperti diabetes, hipertensi, obesitas, kolesterol tinggi dan insomnia!
             </p>
           </div>
 
           <div className="glass-card rounded-2xl p-8">
             <h3 className="text-xl font-bold text-[#0d3d1a] mb-5 text-center">
-              Apakah Anda sudah mencoba gaya hidup sehat, tapi…
+              Apakah anda sudah mencoba mengubah pola hidup? Namun gagal, karena:
             </h3>
             <div className="space-y-3">
               {[
                 "Lingkungan dan situasi tidak mendukung",
                 "Kurang pengetahuan tentang gaya hidup sehat",
-                "Kurang tekun dalam melakoni pola hidup yang sehat",
+                "Terjebak di trauma/emosi yang lama/sama",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 py-3 border-b border-gray-100 last:border-0">
                   <div className="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -175,13 +175,13 @@ export default function LayananPage() {
           </div>
 
           <div className="glass-card rounded-2xl p-8 mb-8">
-            <h3 className="text-lg font-bold text-[#1a6b2f] mb-6">Pelajari dan praktikkan langsung:</h3>
+            <h3 className="text-lg font-bold text-[#1a6b2f] mb-6">Alami &amp; Rasakan Langsung:</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 { title: "Holistic Detox", desc: "buang racun dari tubuh dan pikiran Anda" },
                 { title: "Life Style Transformation", desc: "transformasi nyata dari gaya hidup Anda" },
-                { title: "Self Empowerment Meditation", desc: "meditasi pemberdayaan diri" },
-                { title: "Ananda's Integral Meditative Yoga", desc: "Yoga yang mudah diterapkan setiap hari" },
+                { title: "Self Energy Healing Therapy", desc: "Terapi Pemulihan Energi, Pikiran & Fisik" },
+                { title: "Specific Yoga Therapy", desc: "Terapi Yoga yang sudah berusia ribuan tahun" },
                 { title: "Plant Based Healthy Diet", desc: "makanan sehat yang rendah inflamasi" },
                 { title: "Sound & Music Therapy", desc: "terapi suara dan musik untuk sehat holistik" },
               ].map((item, i) => (
@@ -195,6 +195,30 @@ export default function LayananPage() {
                     <p className="font-semibold text-[#0d3d1a] text-sm">{item.title}</p>
                     <p className="text-xs text-gray-500 mt-0.5">({item.desc})</p>
                   </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Hasil Berdasarkan Penelitian */}
+          <div className="glass-card rounded-2xl p-8 mb-8" style={{ background: "linear-gradient(135deg, #0d9488 0%, #0f766e 100%)" }}>
+            <div className="text-center mb-6">
+              <h3 className="text-xl font-bold text-white mb-2">Hasil Berdasarkan Penelitian</h3>
+              <p className="text-teal-100 text-sm">Berdasarkan penelitian dan umpan balik dari lebih dari 1.000 peserta aktif.</p>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { icon: "⚡", pct: "94%", label: "Merasakan perbaikan kondisi dalam 14 hari" },
+                { icon: "🌙", pct: "89%", label: "Kualitas tidur meningkat signifikan" },
+                { icon: "📈", pct: "91%", label: "Energi dan vitalitas tubuh meningkat" },
+                { icon: "❤️", pct: "96%", label: "Merekomendasikan program kepada keluarga" },
+              ].map((s, i) => (
+                <div key={i} className="bg-white/15 backdrop-blur-sm rounded-2xl p-5 text-center border border-white/20">
+                  <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center mx-auto mb-3 text-xl">
+                    {s.icon}
+                  </div>
+                  <p className="text-4xl font-bold text-white mb-2">{s.pct}</p>
+                  <p className="text-teal-100 text-xs leading-snug">{s.label}</p>
                 </div>
               ))}
             </div>
