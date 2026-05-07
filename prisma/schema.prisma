@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum ArticleStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  username  String    @unique
+  password  String
+  name      String
+  role      Role      @default(EDITOR)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  articles  Article[]
+  invoices  Invoice[]
+}
+
+model Article {
+  id          Int           @id @default(autoincrement())
+  slug        String        @unique
+  title       String        @db.VarChar(500)
+  excerpt     String        @db.Text
+  content     String        @db.LongText
+  coverImage  String?
+  status      ArticleStatus @default(DRAFT)
+  authorId    Int
+  author      User          @relation(fields: [authorId], references: [id])
+  categories  Category[]
+  publishedAt DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  articles Article[]
+}
+
+// ── Invoice ──────────────────────────────────────────────
+
+enum PaymentStatus {
+  LUNAS
+  BELUM_LUNAS
+}
+
+model PaymentDetail {
+  id            Int       @id @default(autoincrement())
+  bankName      String    @db.VarChar(100)
+  accountNumber String    @db.VarChar(50)
+  accountName   String    @db.VarChar(255)
+  isDefault     Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  invoices      Invoice[]
+}
+
+model InvoiceProduct {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.VarChar(255)
+  description String?  @db.Text
+  price       Decimal  @db.Decimal(15, 2)
+  category    String?  @db.VarChar(100)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Invoice {
+  id              Int           @id @default(autoincrement())
+  invoiceNumber   String        @unique @db.VarChar(50)
+  clientName      String        @db.VarChar(255)
+  invoiceDate     DateTime      @db.Date
+  paymentStatus   PaymentStatus @default(BELUM_LUNAS)
+  totalAmount     Decimal       @db.Decimal(15, 2)
+  notes           String?       @db.Text
+  authorId        Int
+  author          User          @relation(fields: [authorId], references: [id])
+  paymentDetailId Int?
+  paymentDetail   PaymentDetail? @relation(fields: [paymentDetailId], references: [id])
+  items           InvoiceItem[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model InvoiceItem {
+  id          Int     @id @default(autoincrement())
+  invoiceId   Int
+  invoice     Invoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  description String  @db.Text
+  quantity    Int
+  price       Decimal @db.Decimal(15, 2)
+  discount    Decimal @db.Decimal(5, 2) @default(0)
+}

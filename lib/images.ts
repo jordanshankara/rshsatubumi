@@ -30,7 +30,7 @@ export const images = {
     danny:  "/assets/doctor/dokter-danny.jpg",
     made:   "/assets/doctor/dokter-made.jpg",
     lili:   "/assets/doctor/dokter-lili.jpg",
-    jeumpa: "/assets/doctor/dokter-jeumpa.webp",
+    jeumpa: "/assets/doctor/dokter-jeumpa.jpg",
   },
 
   // ── Terapis ───────────────────────────────────────────────────

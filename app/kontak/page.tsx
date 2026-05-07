@@ -37,8 +37,8 @@ export default function KontakPage() {
                   </div>
                   <div>
                     <h3 className="font-bold text-[#0d3d1a] mb-1">Alamat</h3>
-                    <p className="text-gray-600 text-sm">Jl. Raya Bukit Pelangi Km. 2</p>
-                    <p className="text-gray-600 text-sm">Gadog Ciawi – Bogor</p>
+                    <p className="text-gray-600 text-sm">Jl. Bukit Pelangi KM 2,</p>
+                    <p className="text-gray-600 text-sm">Gn. Geulis, Sukaraja, Bogor</p>
                   </div>
                 </div>
 
