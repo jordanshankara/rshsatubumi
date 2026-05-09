@@ -1,13 +1,15 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/db"
-import { getSession } from "@/lib/auth"
+import { requireAdmin } from "@/lib/auth"
 import { updateSheetStatus } from "@/lib/sheets"
+
+const VALID_STATUSES = ["PENDING_PAYMENT", "CONFIRMED", "CANCELLED"]
 
 interface Context { params: Promise<{ id: string }> }
 
 export async function GET(_req: NextRequest, { params }: Context) {
-  const session = await getSession()
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  const authError = await requireAdmin()
+  if (authError) return authError
 
   const { id } = await params
   const registration = await prisma.registration.findUnique({
@@ -24,12 +26,20 @@ export async function GET(_req: NextRequest, { params }: Context) {
 }
 
 export async function PUT(req: NextRequest, { params }: Context) {
-  const session = await getSession()
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  const authError = await requireAdmin()
+  if (authError) return authError
 
   const { id } = await params
   const body = await req.json()
   const { status, paymentNote } = body
+
+  // Input validation
+  if (status !== undefined && !VALID_STATUSES.includes(status)) {
+    return NextResponse.json({ error: "Status tidak valid." }, { status: 400 })
+  }
+  if (paymentNote !== undefined && typeof paymentNote !== "string") {
+    return NextResponse.json({ error: "Catatan harus berupa teks." }, { status: 400 })
+  }
 
   const existing = await prisma.registration.findUnique({ where: { id: Number(id) } })
   if (!existing) return NextResponse.json({ error: "Not found" }, { status: 404 })

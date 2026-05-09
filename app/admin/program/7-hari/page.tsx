@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useCallback } from "react"
 import Link from "next/link"
+import { useToast } from "@/components/admin/Toast"
+import ConfirmModal from "@/components/admin/ConfirmModal"
 
 interface Period {
   id: number
@@ -34,6 +36,7 @@ function formatRupiah(n: number) {
 }
 
 export default function ProgramPeriodPage() {
+  const { showToast } = useToast()
   const [periods, setPeriods] = useState<Period[]>([])
   const [loading, setLoading] = useState(true)
   const [form, setForm] = useState(EMPTY_FORM)
@@ -41,6 +44,7 @@ export default function ProgramPeriodPage() {
   const [showForm, setShowForm] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
+  const [deleteTarget, setDeleteTarget] = useState<Period | null>(null)
 
   const fetchPeriods = useCallback(async () => {
     const res = await fetch("/api/admin/program/7-hari")
@@ -98,6 +102,7 @@ export default function ProgramPeriodPage() {
       await fetchPeriods()
       setShowForm(false)
       setEditingId(null)
+      showToast(editingId ? "Periode berhasil diperbarui." : "Periode berhasil ditambahkan.", "success")
     } else {
       const data = await res.json()
       setError(data.error ?? "Terjadi kesalahan.")
@@ -106,17 +111,31 @@ export default function ProgramPeriodPage() {
   }
 
   async function handleToggleActive(p: Period) {
-    await fetch(`/api/admin/program/7-hari/${p.id}`, {
+    const res = await fetch(`/api/admin/program/7-hari/${p.id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ isActive: !p.isActive }),
     })
+    if (res.ok) {
+      showToast(p.isActive ? "Periode dinonaktifkan." : "Periode diaktifkan.", "success")
+    }
     fetchPeriods()
   }
 
   async function handleDelete(p: Period) {
-    if (!confirm(`Hapus periode "${p.name}"? Jika ada peserta terdaftar, periode hanya akan dinonaktifkan.`)) return
-    await fetch(`/api/admin/program/7-hari/${p.id}`, { method: "DELETE" })
+    setDeleteTarget(p)
+  }
+
+  async function confirmDelete() {
+    if (!deleteTarget) return
+    setDeleteTarget(null)
+    const res = await fetch(`/api/admin/program/7-hari/${deleteTarget.id}`, { method: "DELETE" })
+    if (res.ok) {
+      const data = await res.json()
+      showToast(data.deactivated ? "Periode dinonaktifkan (ada peserta terdaftar)." : "Periode berhasil dihapus.", "success")
+    } else {
+      showToast("Gagal menghapus periode.", "error")
+    }
     fetchPeriods()
   }
 
@@ -253,6 +272,18 @@ export default function ProgramPeriodPage() {
           ))}
         </div>
       )}
+
+      <ConfirmModal
+        open={!!deleteTarget}
+        title="Hapus Periode"
+        message={deleteTarget?.filled
+          ? `Periode "${deleteTarget?.name}" memiliki ${deleteTarget?.filled} peserta terdaftar dan hanya akan dinonaktifkan, bukan dihapus.`
+          : `Hapus periode "${deleteTarget?.name}"? Tindakan ini tidak dapat dibatalkan.`}
+        confirmLabel={deleteTarget?.filled ? "Nonaktifkan" : "Ya, Hapus"}
+        variant={deleteTarget?.filled ? "warning" : "danger"}
+        onConfirm={confirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   )
 }

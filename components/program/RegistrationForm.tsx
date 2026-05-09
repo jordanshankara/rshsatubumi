@@ -36,7 +36,12 @@ interface Session {
 
 const STORAGE_KEY = "reg7hari_session"
 const FORM_KEY = "reg7hari_draft"
-const WA_NUMBER = "62816677225"
+
+// Default fallback values — overridden by /api/settings at runtime
+const DEFAULT_WA = "62816677225"
+const DEFAULT_BANK = "BCA"
+const DEFAULT_ACCOUNT_NUMBER = "5050096370"
+const DEFAULT_ACCOUNT_NAME = "SITI ROHMAH"
 
 const HEALTH_OPTIONS = [
   "Diabetes / Gula Darah Tinggi",
@@ -61,9 +66,9 @@ function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })
 }
 
-function buildWaUrl(session: Session) {
+function buildWaUrl(session: Session, waNumber: string) {
   const text = `Halo Admin RSH Satu Bumi 👋\n\nSaya *${session.fullName}* ingin mengirimkan bukti pembayaran DP untuk:\nProgram: *7 Hari Menuju Sehat Raga & Jiwa*\nPeriode: *${session.periodName}*\n\nTerlampir bukti transfer DP sebesar *${new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(session.dpAmount)}*. Mohon dikonfirmasi. Terima kasih 🙏`
-  return `https://api.whatsapp.com/send?phone=${WA_NUMBER}&text=${encodeURIComponent(text)}`
+  return `https://api.whatsapp.com/send?phone=${waNumber}&text=${encodeURIComponent(text)}`
 }
 
 // ── Main Component ────────────────────────────────────────────────────────────
@@ -75,6 +80,14 @@ export default function RegistrationForm() {
 
   const [periods, setPeriods] = useState<Period[]>([])
   const [loadingPeriods, setLoadingPeriods] = useState(true)
+
+  // Dynamic settings from server
+  const [siteSettings, setSiteSettings] = useState({
+    whatsapp_cs: DEFAULT_WA,
+    bank_name: DEFAULT_BANK,
+    bank_account_number: DEFAULT_ACCOUNT_NUMBER,
+    bank_account_name: DEFAULT_ACCOUNT_NAME,
+  })
 
   const [form, setForm] = useState<FormState>({
     fullName: "",
@@ -109,6 +122,18 @@ export default function RegistrationForm() {
       .then((r) => r.json())
       .then((data) => { setPeriods(data); setLoadingPeriods(false) })
       .catch(() => setLoadingPeriods(false))
+
+    fetch("/api/settings")
+      .then((r) => r.json())
+      .then((data) => {
+        setSiteSettings((prev) => ({
+          whatsapp_cs: data.whatsapp_cs || prev.whatsapp_cs,
+          bank_name: data.bank_name || prev.bank_name,
+          bank_account_number: data.bank_account_number || prev.bank_account_number,
+          bank_account_name: data.bank_account_name || prev.bank_account_name,
+        }))
+      })
+      .catch(() => {}) // silently fall back to defaults
 
     try {
       const saved = sessionStorage.getItem(STORAGE_KEY)
@@ -180,10 +205,15 @@ export default function RegistrationForm() {
       return
     }
 
-    setSubmitting(true)
-
     const complaints = [...form.healthComplaints]
     if (form.healthOther.trim()) complaints.push(form.healthOther.trim())
+
+    if (complaints.length === 0) {
+      setError("Pilih minimal 1 keluhan kesehatan utama.")
+      return
+    }
+
+    setSubmitting(true)
 
     try {
       const res = await fetch("/api/program/7-hari/registrasi", {
@@ -302,9 +332,9 @@ export default function RegistrationForm() {
               <span className="font-bold">{formatRupiah(session.dpAmount)}</span>{" "}
               ke rekening:
               <div className="mt-2 bg-white rounded-lg p-3 border border-amber-100 text-sm space-y-1">
-                <p><span className="text-gray-500">Bank:</span> <span className="font-semibold">BCA</span></p>
-                <p><span className="text-gray-500">No. Rekening:</span> <span className="font-semibold tracking-wide">5050096370</span></p>
-                <p><span className="text-gray-500">Atas Nama:</span> <span className="font-semibold">SITI ROHMAH</span></p>
+                <p><span className="text-gray-500">Bank:</span> <span className="font-semibold">{siteSettings.bank_name}</span></p>
+                <p><span className="text-gray-500">No. Rekening:</span> <span className="font-semibold tracking-wide">{siteSettings.bank_account_number}</span></p>
+                <p><span className="text-gray-500">Atas Nama:</span> <span className="font-semibold">{siteSettings.bank_account_name}</span></p>
               </div>
             </PayStep>
             <PayStep n={2}>
@@ -316,7 +346,7 @@ export default function RegistrationForm() {
           </ol>
 
           <a
-            href={buildWaUrl(session)}
+            href={buildWaUrl(session, siteSettings.whatsapp_cs)}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold text-sm transition-colors"

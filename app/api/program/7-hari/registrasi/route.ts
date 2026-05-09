@@ -65,6 +65,26 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Maaf, kuota untuk periode ini sudah penuh." }, { status: 409 })
     }
 
+    // Validate health complaints
+    if (!Array.isArray(healthComplaints) || healthComplaints.length === 0) {
+      return NextResponse.json({ error: "Pilih minimal 1 keluhan kesehatan." }, { status: 400 })
+    }
+
+    // Prevent duplicate registration (same WA + same period + not cancelled)
+    const duplicate = await prisma.registration.findFirst({
+      where: {
+        whatsapp,
+        programPeriodId: Number(programPeriodId),
+        status: { not: "CANCELLED" },
+      },
+    })
+    if (duplicate) {
+      return NextResponse.json(
+        { error: "Nomor WhatsApp ini sudah terdaftar untuk periode yang sama." },
+        { status: 409 }
+      )
+    }
+
     // Generate unique registration code server-side
     const code = await generateRegistrationCode()
 

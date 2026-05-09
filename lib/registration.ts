@@ -1,28 +1,38 @@
 import { prisma } from "@/lib/db"
+import { randomBytes } from "crypto"
 
 // ── Code Generator ────────────────────────────────────────────────────────────
 
 const CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789" // no I, O, 0, 1 (ambiguous)
 
+// Cryptographically secure random code (30^6 = ~729 million combinations)
 function randomCode(length = 6): string {
-  let result = ""
-  for (let i = 0; i < length; i++) {
-    result += CHARS[Math.floor(Math.random() * CHARS.length)]
-  }
-  return result
+  const bytes = randomBytes(length)
+  return Array.from(bytes).map((b) => CHARS[b % CHARS.length]).join("")
 }
 
 export async function generateRegistrationCode(): Promise<string> {
   let code: string
   let exists = true
   do {
-    code = `RSH-7H-${randomCode(4)}`
+    code = `RSH-7H-${randomCode(6)}`
     const found = await prisma.registration.findUnique({
       where: { registrationCode: code },
     })
     exists = !!found
   } while (exists)
   return code
+}
+
+// ── HTML Escaping ─────────────────────────────────────────────────────────────
+
+function escHtml(s: string): string {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;")
 }
 
 // ── Formatter ─────────────────────────────────────────────────────────────────
@@ -103,7 +113,7 @@ export function buildEmailHtml(data: RegistrationEmailData): string {
               <tr>
                 <td>
                   <p style="margin:0 0 4px;color:#166534;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;">Kode Pendaftaran</p>
-                  <p style="margin:0;color:#15803d;font-size:28px;font-weight:bold;letter-spacing:4px;">${data.registrationCode}</p>
+                  <p style="margin:0;color:#15803d;font-size:28px;font-weight:bold;letter-spacing:4px;">${escHtml(data.registrationCode)}</p>
                   <p style="margin:8px 0 0;color:#4b7c5e;font-size:12px;">Kirimkan kode ini ke peserta setelah DP diterima.</p>
                 </td>
               </tr>
@@ -115,12 +125,12 @@ export function buildEmailHtml(data: RegistrationEmailData): string {
         <tr>
           <td style="padding:24px 32px 0;">
             <p style="margin:0 0 12px;color:#166534;font-size:13px;font-weight:bold;border-bottom:1px solid #e5e7eb;padding-bottom:6px;">👤 DATA PRIBADI</p>
-            ${row("Nama Lengkap", data.fullName)}
-            ${row("Tanggal Lahir", formatDate(data.birthDate))}
-            ${row("Pekerjaan", data.occupation)}
-            ${row("WhatsApp", data.whatsapp)}
-            ${row("Alamat", data.address)}
-            ${row("Tinggi / Berat Badan", data.heightWeight)}
+            ${row("Nama Lengkap", escHtml(data.fullName))}
+            ${row("Tanggal Lahir", escHtml(formatDate(data.birthDate)))}
+            ${row("Pekerjaan", escHtml(data.occupation))}
+            ${row("WhatsApp", escHtml(data.whatsapp))}
+            ${row("Alamat", escHtml(data.address))}
+            ${row("Tinggi / Berat Badan", escHtml(data.heightWeight))}
           </td>
         </tr>
 
@@ -128,9 +138,9 @@ export function buildEmailHtml(data: RegistrationEmailData): string {
         <tr>
           <td style="padding:20px 32px 0;">
             <p style="margin:0 0 12px;color:#166534;font-size:13px;font-weight:bold;border-bottom:1px solid #e5e7eb;padding-bottom:6px;">📅 PROGRAM YANG DIPILIH</p>
-            ${row("Periode", period)}
-            ${row("Biaya Program", formatRupiah(data.price))}
-            ${row("DP (50%)", formatRupiah(data.dpAmount))}
+            ${row("Periode", escHtml(period))}
+            ${row("Biaya Program", escHtml(formatRupiah(data.price)))}
+            ${row("DP (50%)", escHtml(formatRupiah(data.dpAmount)))}
           </td>
         </tr>
 
@@ -138,13 +148,13 @@ export function buildEmailHtml(data: RegistrationEmailData): string {
         <tr>
           <td style="padding:20px 32px 0;">
             <p style="margin:0 0 12px;color:#166534;font-size:13px;font-weight:bold;border-bottom:1px solid #e5e7eb;padding-bottom:6px;">🏥 DATA KESEHATAN</p>
-            ${row("Keluhan Utama", complaints)}
-            ${row("Data Klinis", data.clinicalDetails || "—")}
-            ${row("Kondisi Emosi", data.emotionState || "—")}
-            ${row("Alergi / Pantangan", data.foodAllergies || "—")}
-            ${row("Riwayat Pengobatan", data.treatmentHistory || "—")}
-            ${row("Obat / Suplemen", data.currentMeds || "—")}
-            ${row("Keyakinan Pulih", `${data.confidenceLevel} / 5`)}
+            ${row("Keluhan Utama", escHtml(complaints))}
+            ${row("Data Klinis", escHtml(data.clinicalDetails || "—"))}
+            ${row("Kondisi Emosi", escHtml(data.emotionState || "—"))}
+            ${row("Alergi / Pantangan", escHtml(data.foodAllergies || "—"))}
+            ${row("Riwayat Pengobatan", escHtml(data.treatmentHistory || "—"))}
+            ${row("Obat / Suplemen", escHtml(data.currentMeds || "—"))}
+            ${row("Keyakinan Pulih", `${Number(data.confidenceLevel)} / 5`)}
           </td>
         </tr>
 

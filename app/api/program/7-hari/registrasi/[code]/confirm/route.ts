@@ -1,11 +1,22 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/db"
 import { updateSheetStatus } from "@/lib/sheets"
+import { checkConfirmRateLimit } from "@/lib/auth"
 
 export async function PATCH(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ code: string }> }
 ) {
+  // Rate limiting per IP
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown"
+  const { allowed } = checkConfirmRateLimit(ip)
+  if (!allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak percobaan. Silakan coba lagi dalam 15 menit." },
+      { status: 429 }
+    )
+  }
+
   const { code } = await params
   const registrationCode = String(code).trim().toUpperCase()
 

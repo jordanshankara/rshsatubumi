@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react"
 import { useParams, useRouter } from "next/navigation"
 import Link from "next/link"
+import { useToast } from "@/components/admin/Toast"
 
 interface Registration {
   id: number
@@ -44,12 +45,12 @@ const STATUS_OPTIONS = [
 export default function RegistrasiDetailPage() {
   const params = useParams()
   const router = useRouter()
+  const { showToast } = useToast()
   const [data, setData] = useState<Registration | null>(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [status, setStatus] = useState<string>("")
   const [paymentNote, setPaymentNote] = useState("")
-  const [saved, setSaved] = useState(false)
 
   const fetchData = useCallback(async () => {
     const res = await fetch(`/api/admin/registrasi/${params.id}`)
@@ -65,7 +66,6 @@ export default function RegistrasiDetailPage() {
 
   async function handleSave() {
     setSaving(true)
-    setSaved(false)
     const res = await fetch(`/api/admin/registrasi/${params.id}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
@@ -74,8 +74,10 @@ export default function RegistrasiDetailPage() {
     if (res.ok) {
       const updated = await res.json()
       setData(updated)
-      setSaved(true)
-      setTimeout(() => setSaved(false), 3000)
+      showToast("Perubahan berhasil disimpan.", "success")
+    } else {
+      const data = await res.json().catch(() => ({}))
+      showToast(data.error ?? "Gagal menyimpan perubahan.", "error")
     }
     setSaving(false)
   }
@@ -171,10 +173,6 @@ export default function RegistrasiDetailPage() {
               className="mt-3 w-full py-2.5 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-lg transition-colors disabled:opacity-50">
               {saving ? "Menyimpan…" : "Simpan Perubahan"}
             </button>
-
-            {saved && (
-              <p className="text-center text-xs text-green-600 mt-2">✓ Perubahan disimpan</p>
-            )}
           </div>
 
           {/* Quick contact */}
