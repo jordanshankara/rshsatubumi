@@ -19,6 +19,23 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Username dan password wajib diisi." }, { status: 400 });
   }
 
+  // Verify Turnstile token
+  if (!body.turnstileToken) {
+    return NextResponse.json({ error: "Verifikasi CAPTCHA diperlukan." }, { status: 400 });
+  }
+  const tsRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      secret: process.env.TURNSTILE_SECRET_KEY,
+      response: body.turnstileToken,
+    }),
+  });
+  const tsData = await tsRes.json();
+  if (!tsData.success) {
+    return NextResponse.json({ error: "Verifikasi CAPTCHA gagal. Silakan coba lagi." }, { status: 400 });
+  }
+
   const user = await prisma.user.findUnique({ where: { username: body.username } });
   if (!user) {
     return NextResponse.json({ error: "Username atau password salah." }, { status: 401 });

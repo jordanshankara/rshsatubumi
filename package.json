@@ -13,6 +13,7 @@
     "seed": "ts-node --compiler-options {\"module\":\"CommonJS\"} prisma/seed.ts"
   },
   "dependencies": {
+    "@marsidev/react-turnstile": "^1.5.2",
     "@prisma/client": "^5",
     "@react-pdf/renderer": "^4.5.1",
     "@tiptap/extension-link": "^3.22.5",
@@ -21,9 +22,12 @@
     "@tiptap/pm": "^3.22.5",
     "@tiptap/react": "^3.22.5",
     "@tiptap/starter-kit": "^3.22.5",
+    "@types/nodemailer": "^8.0.0",
     "bcryptjs": "^2.4.3",
+    "googleapis": "^171.4.0",
     "jsonwebtoken": "^9.0.2",
     "next": "16.2.4",
+    "nodemailer": "^8.0.7",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },

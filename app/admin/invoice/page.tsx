@@ -69,14 +69,14 @@ export default async function InvoicePage({ searchParams }: Props) {
   return (
     <div>
       {/* Title row */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Invoice</h1>
           <p className="text-sm text-gray-500 mt-0.5">Kelola tagihan klien Rumah Sehat Holistik</p>
         </div>
         <Link
           href="/admin/invoice/baru"
-          className="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition"
+          className="flex items-center gap-2 bg-green-700 hover:bg-green-800 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition whitespace-nowrap"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />

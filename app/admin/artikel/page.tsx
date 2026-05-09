@@ -27,7 +27,7 @@ export default async function ArtikelPage({ searchParams }: Props) {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <h1 className="text-2xl font-bold text-gray-900">Artikel</h1>
         <Link
           href="/admin/artikel/baru"
@@ -65,20 +65,20 @@ export default async function ArtikelPage({ searchParams }: Props) {
           <table className="w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>
-                <th className="text-left px-6 py-3 font-medium text-gray-500">Judul</th>
-                <th className="text-left px-6 py-3 font-medium text-gray-500 hidden md:table-cell">Penulis</th>
-                <th className="text-left px-6 py-3 font-medium text-gray-500 hidden lg:table-cell">Diperbarui</th>
-                <th className="text-left px-6 py-3 font-medium text-gray-500">Status</th>
-                <th className="px-6 py-3" />
+                <th className="text-left px-3 sm:px-6 py-3 font-medium text-gray-500">Judul</th>
+                <th className="text-left px-3 sm:px-6 py-3 font-medium text-gray-500 hidden md:table-cell">Penulis</th>
+                <th className="text-left px-3 sm:px-6 py-3 font-medium text-gray-500 hidden lg:table-cell">Diperbarui</th>
+                <th className="text-left px-3 sm:px-6 py-3 font-medium text-gray-500 hidden sm:table-cell">Status</th>
+                <th className="px-3 sm:px-6 py-3" />
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {articles.map((article) => (
                 <tr key={article.id} className="hover:bg-gray-50 transition">
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4">
                     <Link
                       href={`/admin/artikel/${article.id}/edit`}
-                      className="font-medium text-gray-800 hover:text-[#2d6a4f] line-clamp-1 block"
+                      className="font-medium text-gray-800 hover:text-[#2d6a4f] line-clamp-2 block"
                     >
                       {article.title}
                     </Link>
@@ -87,19 +87,24 @@ export default async function ArtikelPage({ searchParams }: Props) {
                         {article.categories.map((c) => c.name).join(" · ")}
                       </p>
                     )}
+                    <span className={`inline-flex mt-1 text-xs font-medium px-2 py-0.5 rounded-full sm:hidden ${
+                      article.status === "PUBLISHED" ? "bg-green-50 text-green-700" : "bg-yellow-50 text-yellow-700"
+                    }`}>
+                      {article.status === "PUBLISHED" ? "Dipublikasikan" : "Draft"}
+                    </span>
                   </td>
-                  <td className="px-6 py-4 text-gray-500 hidden md:table-cell">{article.author.name}</td>
-                  <td className="px-6 py-4 text-gray-500 hidden lg:table-cell">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-gray-500 hidden md:table-cell">{article.author.name}</td>
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-gray-500 hidden lg:table-cell">
                     {new Date(article.updatedAt).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}
                   </td>
-                  <td className="px-6 py-4">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 hidden sm:table-cell">
                     <span className={`inline-flex text-xs font-medium px-2.5 py-1 rounded-full ${
                       article.status === "PUBLISHED" ? "bg-green-50 text-green-700" : "bg-yellow-50 text-yellow-700"
                     }`}>
                       {article.status === "PUBLISHED" ? "Dipublikasikan" : "Draft"}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-right">
+                  <td className="px-3 sm:px-6 py-3 sm:py-4 text-right">
                     <ArticleActions id={article.id} slug={article.slug} />
                   </td>
                 </tr>

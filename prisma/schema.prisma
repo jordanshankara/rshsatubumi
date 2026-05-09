@@ -106,3 +106,69 @@ model InvoiceItem {
   price       Decimal @db.Decimal(15, 2)
   discount    Decimal @db.Decimal(5, 2) @default(0)
 }
+
+// ── Program Registration ──────────────────────────────────
+
+enum RegistrationStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  CANCELLED
+}
+
+model ProgramPeriod {
+  id            Int            @id @default(autoincrement())
+  name          String         @db.VarChar(100)
+  startDate     DateTime       @db.Date
+  endDate       DateTime       @db.Date
+  price         Int
+  dpAmount      Int
+  quota         Int            @default(20)
+  isActive      Boolean        @default(true)
+  registrations Registration[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Registration {
+  id               Int                @id @default(autoincrement())
+  registrationCode String             @unique @db.VarChar(20)
+
+  // Data Pribadi
+  fullName         String             @db.VarChar(255)
+  birthDate        DateTime           @db.Date
+  occupation       String             @db.VarChar(255)
+  whatsapp         String             @db.VarChar(30)
+  address          String             @db.Text
+  heightWeight     String             @db.VarChar(100)
+
+  // Program
+  programPeriodId  Int
+  programPeriod    ProgramPeriod      @relation(fields: [programPeriodId], references: [id])
+
+  // Data Kesehatan (healthComplaints stored as JSON string)
+  healthComplaints String             @db.Text
+  clinicalDetails  String             @db.Text
+  emotionState     String             @db.Text
+  foodAllergies    String             @db.Text
+  treatmentHistory String             @db.Text
+  currentMeds      String             @db.Text
+  confidenceLevel  Int
+
+  // Status & Admin
+  status           RegistrationStatus @default(PENDING_PAYMENT)
+  paymentNote      String?            @db.Text
+  emailSent        Boolean            @default(false)
+  sheetsRowId      String?            @db.VarChar(50)
+
+  submittedAt      DateTime           @default(now())
+  confirmedAt      DateTime?
+
+  @@index([programPeriodId])
+  @@index([status])
+}
+
+model SiteSetting {
+  key       String   @id @db.VarChar(100)
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
+}

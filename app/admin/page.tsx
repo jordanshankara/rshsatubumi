@@ -86,7 +86,7 @@ export default async function AdminDashboard() {
 
       {/* Recent articles */}
       <div className="bg-white rounded-xl border border-gray-200">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-4 border-b border-gray-100">
           <h2 className="font-semibold text-gray-900">Artikel Terbaru</h2>
           <Link href="/admin/artikel/baru" className="text-sm font-medium text-[#2d6a4f] hover:underline">
             + Tulis baru
@@ -94,7 +94,7 @@ export default async function AdminDashboard() {
         </div>
         <ul className="divide-y divide-gray-100">
           {recentArticles.map((article) => (
-            <li key={article.id} className="flex items-center justify-between px-6 py-3.5 hover:bg-gray-50 transition">
+            <li key={article.id} className="flex items-center justify-between px-4 sm:px-6 py-3 sm:py-3.5 hover:bg-gray-50 transition">
               <div className="min-w-0 flex-1">
                 <Link href={`/admin/artikel/${article.id}/edit`} className="text-sm font-medium text-gray-800 hover:text-[#2d6a4f] truncate block">
                   {article.title}
