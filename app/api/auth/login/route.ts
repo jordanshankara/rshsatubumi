@@ -4,9 +4,11 @@ import { prisma } from "@/lib/db";
 import { signToken, cookieName, checkRateLimit, resetRateLimit } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "unknown";
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    ?? req.headers.get("x-real-ip")
+    ?? "unknown";
 
-  const { allowed, remaining } = checkRateLimit(ip);
+  const { allowed } = checkRateLimit(ip);
   if (!allowed) {
     return NextResponse.json(
       { error: "Terlalu banyak percobaan login. Coba lagi dalam 15 menit." },
@@ -43,10 +45,7 @@ export async function POST(req: NextRequest) {
 
   const valid = await bcrypt.compare(body.password, user.password);
   if (!valid) {
-    return NextResponse.json(
-      { error: "Username atau password salah.", remaining },
-      { status: 401 }
-    );
+    return NextResponse.json({ error: "Username atau password salah." }, { status: 401 });
   }
 
   resetRateLimit(ip);

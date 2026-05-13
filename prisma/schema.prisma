@@ -56,6 +56,7 @@ model Category {
 enum PaymentStatus {
   LUNAS
   BELUM_LUNAS
+  DIBATALKAN
 }
 
 model PaymentDetail {
@@ -81,20 +82,23 @@ model InvoiceProduct {
 }
 
 model Invoice {
-  id              Int           @id @default(autoincrement())
-  invoiceNumber   String        @unique @db.VarChar(50)
-  clientName      String        @db.VarChar(255)
-  invoiceDate     DateTime      @db.Date
-  paymentStatus   PaymentStatus @default(BELUM_LUNAS)
-  totalAmount     Decimal       @db.Decimal(15, 2)
-  notes           String?       @db.Text
-  authorId        Int
-  author          User          @relation(fields: [authorId], references: [id])
-  paymentDetailId Int?
-  paymentDetail   PaymentDetail? @relation(fields: [paymentDetailId], references: [id])
-  items           InvoiceItem[]
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
+  id                Int            @id @default(autoincrement())
+  invoiceNumber     String         @unique @db.VarChar(50)
+  clientName        String         @db.VarChar(255)
+  invoiceDate       DateTime       @db.Date
+  paymentStatus     PaymentStatus  @default(BELUM_LUNAS)
+  totalAmount       Decimal        @db.Decimal(15, 2)
+  notes             String?        @db.Text
+  authorId          Int?
+  author            User?          @relation(fields: [authorId], references: [id])
+  paymentDetailId   Int?
+  paymentDetail     PaymentDetail? @relation(fields: [paymentDetailId], references: [id])
+  registrationId    Int?           @unique
+  registration      Registration?  @relation(fields: [registrationId], references: [id])
+  isSystemGenerated Boolean        @default(false)
+  items             InvoiceItem[]
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
 }
 
 model InvoiceItem {
@@ -112,6 +116,7 @@ model InvoiceItem {
 enum RegistrationStatus {
   PENDING_PAYMENT
   CONFIRMED
+  FULLY_PAID
   CANCELLED
 }
 
@@ -148,6 +153,7 @@ model Registration {
   // Data Kesehatan (healthComplaints stored as JSON string)
   healthComplaints String             @db.Text
   clinicalDetails  String             @db.Text
+  bmi              Float?
   emotionState     String             @db.Text
   foodAllergies    String             @db.Text
   treatmentHistory String             @db.Text
@@ -162,6 +168,8 @@ model Registration {
 
   submittedAt      DateTime           @default(now())
   confirmedAt      DateTime?
+
+  invoice          Invoice?
 
   @@index([programPeriodId])
   @@index([status])

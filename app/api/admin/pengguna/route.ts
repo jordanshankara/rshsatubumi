@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Username sudah digunakan." }, { status: 409 });
   }
 
-  const hashed = await bcrypt.hash(body.password, 10);
+  const hashed = await bcrypt.hash(body.password, 12);
   const user = await prisma.user.create({
     data: {
       name: body.name,

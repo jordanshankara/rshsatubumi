@@ -33,6 +33,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
       items: true,
       paymentDetail: true,
       author: { select: { id: true, name: true } },
+      registration: { select: { id: true, registrationCode: true } },
     },
   })
 
@@ -43,6 +44,7 @@ export default async function InvoiceDetailPage({ params }: Props) {
     ...invoice,
     invoiceDate: invoice.invoiceDate.toISOString(),
     totalAmount: Number(invoice.totalAmount),
+    author: invoice.author ?? undefined,
     items: invoice.items.map((item) => ({
       ...item,
       price: Number(item.price),
@@ -70,9 +72,22 @@ export default async function InvoiceDetailPage({ params }: Props) {
           </svg>
           Kembali
         </Link>
+        {invoice.registration && (
+          <Link
+            href={`/admin/registrasi/${invoice.registration.id}`}
+            className="text-sm text-blue-600 hover:text-blue-700 transition flex items-center gap-1.5"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+            Lihat Pendaftaran {invoice.registration.registrationCode}
+          </Link>
+        )}
         <div className="flex-1" />
         <InvoicePDFButton invoice={serialized} />
-        <InvoiceActions invoiceId={invoice.id} invoiceNumber={invoice.invoiceNumber} />
+        {!invoice.isSystemGenerated && (
+          <InvoiceActions invoiceId={invoice.id} invoiceNumber={invoice.invoiceNumber} />
+        )}
       </div>
 
       <InvoicePreview invoice={serialized} />

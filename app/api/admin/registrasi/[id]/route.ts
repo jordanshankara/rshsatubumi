@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/db"
 import { requireAdmin } from "@/lib/auth"
 import { updateSheetStatus } from "@/lib/sheets"
+import { syncRegistrationInvoice } from "@/lib/registrationInvoice"
 
-const VALID_STATUSES = ["PENDING_PAYMENT", "CONFIRMED", "CANCELLED"]
+const VALID_STATUSES = ["PENDING_PAYMENT", "CONFIRMED", "FULLY_PAID", "CANCELLED"]
 
 interface Context { params: Promise<{ id: string }> }
 
@@ -44,15 +45,33 @@ export async function PUT(req: NextRequest, { params }: Context) {
   const existing = await prisma.registration.findUnique({ where: { id: Number(id) } })
   if (!existing) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
+  if (status && status !== existing.status) {
+    const VALID_TRANSITIONS: Record<string, string[]> = {
+      PENDING_PAYMENT: ["CONFIRMED", "CANCELLED"],
+      CONFIRMED:       ["FULLY_PAID", "CANCELLED"],
+      FULLY_PAID:      [],
+      CANCELLED:       [],
+    }
+    if (!VALID_TRANSITIONS[existing.status]?.includes(status)) {
+      return NextResponse.json(
+        { error: `Tidak dapat mengubah status dari ${existing.status} ke ${status}.` },
+        { status: 400 }
+      )
+    }
+  }
+
   const updated = await prisma.registration.update({
     where: { id: Number(id) },
     data: {
       ...(status ? { status } : {}),
       ...(paymentNote !== undefined ? { paymentNote } : {}),
-      ...(status === "CONFIRMED" && !existing.confirmedAt ? { confirmedAt: new Date() } : {}),
+      ...((status === "CONFIRMED" || status === "FULLY_PAID") && !existing.confirmedAt ? { confirmedAt: new Date() } : {}),
     },
     include: { programPeriod: true },
   })
+
+  // Sync invoice record
+  syncRegistrationInvoice(Number(id)).catch((err) => console.error("Invoice sync failed:", err))
 
   // Sync status to Google Sheets
   if (status && updated.sheetsRowId) {

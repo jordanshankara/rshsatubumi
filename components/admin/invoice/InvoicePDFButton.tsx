@@ -26,7 +26,8 @@ export default function InvoicePDFButton({ invoice }: Props) {
       const url = URL.createObjectURL(blob)
       const a = document.createElement("a")
       a.href = url
-      a.download = `${invoice.invoiceNumber}.pdf`
+      const suffix = invoice.filenameSuffix ? `-${invoice.filenameSuffix}` : ""
+      a.download = `${invoice.invoiceNumber}${suffix}.pdf`
       a.click()
       URL.revokeObjectURL(url)
     } catch (err) {

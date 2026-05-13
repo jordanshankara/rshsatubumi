@@ -26,11 +26,11 @@ export default async function InvoicePage({ searchParams }: Props) {
       { clientName: { contains: search } },
     ]
   }
-  if (status === "LUNAS" || status === "BELUM_LUNAS") {
+  if (status === "LUNAS" || status === "BELUM_LUNAS" || status === "DIBATALKAN") {
     where.paymentStatus = status
   }
 
-  const [invoices, total, stats] = await Promise.all([
+  const [invoices, total, lunasStat, belumLunasCount] = await Promise.all([
     prisma.invoice.findMany({
       where,
       orderBy: { createdAt: "desc" },
@@ -43,23 +43,21 @@ export default async function InvoicePage({ searchParams }: Props) {
         invoiceDate: true,
         paymentStatus: true,
         totalAmount: true,
+        isSystemGenerated: true,
         createdAt: true,
       },
     }),
     prisma.invoice.count({ where }),
     prisma.invoice.aggregate({
-      _count: true,
+      where: { paymentStatus: "LUNAS" },
       _sum: { totalAmount: true },
+      _count: true,
     }),
+    prisma.invoice.count({ where: { paymentStatus: "BELUM_LUNAS" } }), // DIBATALKAN sengaja diexclude
   ])
 
   const totalPages = Math.ceil(total / pageSize)
-
-  const lunasStat = await prisma.invoice.aggregate({
-    where: { paymentStatus: "LUNAS" },
-    _sum: { totalAmount: true },
-    _count: true,
-  })
+  const totalInvoiceCount = await prisma.invoice.count()
 
   function buildUrl(params: Record<string, string>) {
     const p = new URLSearchParams({ search, status, page: "1", ...params })
@@ -89,16 +87,16 @@ export default async function InvoicePage({ searchParams }: Props) {
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm px-5 py-4">
           <p className="text-xs text-gray-500 mb-1">Total Invoice</p>
-          <p className="text-2xl font-bold text-gray-900">{stats._count}</p>
+          <p className="text-2xl font-bold text-gray-900">{totalInvoiceCount}</p>
         </div>
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm px-5 py-4">
           <p className="text-xs text-gray-500 mb-1">Total Pendapatan</p>
-          <p className="text-lg font-bold text-gray-900">{formatRupiah(Number(stats._sum.totalAmount ?? 0))}</p>
+          <p className="text-lg font-bold text-green-700">{formatRupiah(Number(lunasStat._sum.totalAmount ?? 0))}</p>
+          <p className="text-xs text-gray-400">{lunasStat._count} invoice lunas</p>
         </div>
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm px-5 py-4">
-          <p className="text-xs text-gray-500 mb-1">Sudah Lunas</p>
-          <p className="text-lg font-bold text-green-700">{formatRupiah(Number(lunasStat._sum.totalAmount ?? 0))}</p>
-          <p className="text-xs text-gray-400">{lunasStat._count} invoice</p>
+          <p className="text-xs text-gray-500 mb-1">Belum Lunas</p>
+          <p className="text-2xl font-bold text-amber-600">{belumLunasCount}</p>
         </div>
       </div>
 
@@ -126,6 +124,7 @@ export default async function InvoicePage({ searchParams }: Props) {
             { label: "Semua", value: "" },
             { label: "Belum Lunas", value: "BELUM_LUNAS" },
             { label: "Lunas", value: "LUNAS" },
+            { label: "Dibatalkan", value: "DIBATALKAN" },
           ].map((f) => (
             <Link
               key={f.value}
@@ -174,7 +173,14 @@ export default async function InvoicePage({ searchParams }: Props) {
             <tbody className="divide-y divide-gray-50">
               {invoices.map((inv) => (
                 <tr key={inv.id} className="hover:bg-gray-50/50 transition-colors">
-                  <td className="py-3 px-4 font-mono text-xs text-gray-600">{inv.invoiceNumber}</td>
+                  <td className="py-3 px-4">
+                    <span className="font-mono text-xs text-gray-600">{inv.invoiceNumber}</span>
+                    {inv.isSystemGenerated && (
+                      <span className="ml-2 inline-block text-[10px] font-medium bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded">
+                        Registrasi 7H
+                      </span>
+                    )}
+                  </td>
                   <td className="py-3 px-4 font-medium text-gray-900">{inv.clientName}</td>
                   <td className="py-3 px-4 text-gray-500 hidden sm:table-cell">
                     {new Date(inv.invoiceDate).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })}

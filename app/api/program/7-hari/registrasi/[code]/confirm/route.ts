@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/db"
 import { updateSheetStatus } from "@/lib/sheets"
 import { checkConfirmRateLimit } from "@/lib/auth"
+import { syncRegistrationInvoice } from "@/lib/registrationInvoice"
 
 export async function PATCH(
   req: NextRequest,
@@ -35,14 +36,25 @@ export async function PATCH(
     )
   }
 
-  if (registration.status === "CONFIRMED") {
-    return NextResponse.json({ success: true, alreadyConfirmed: true })
+  const period = await prisma.programPeriod.findUnique({ where: { id: registration.programPeriodId } })
+  if (!period?.isActive) {
+    return NextResponse.json(
+      { error: "Periode program tidak lagi aktif. Silakan hubungi tim kami." },
+      { status: 400 }
+    )
+  }
+
+  if (registration.status === "CONFIRMED" || registration.status === "FULLY_PAID") {
+    syncRegistrationInvoice(registration.id).catch((err) => console.error("Invoice sync failed:", err))
+    return NextResponse.json({ success: true, alreadyConfirmed: true, status: registration.status })
   }
 
   await prisma.registration.update({
     where: { id: registration.id },
     data: { status: "CONFIRMED", confirmedAt: new Date() },
   })
+
+  syncRegistrationInvoice(registration.id).catch((err) => console.error("Invoice sync failed:", err))
 
   if (registration.sheetsRowId) {
     try {
@@ -52,5 +64,5 @@ export async function PATCH(
     }
   }
 
-  return NextResponse.json({ success: true })
+  return NextResponse.json({ success: true, status: "CONFIRMED" })
 }

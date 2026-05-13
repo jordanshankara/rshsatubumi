@@ -4,6 +4,11 @@ import { useState, useEffect, useCallback } from "react"
 import { useParams, useRouter } from "next/navigation"
 import Link from "next/link"
 import { useToast } from "@/components/admin/Toast"
+import dynamic from "next/dynamic"
+import InvoicePreview from "@/components/admin/invoice/InvoicePreview"
+import { buildRegistrationInvoice } from "@/lib/registrationInvoice"
+
+const InvoicePDFButton = dynamic(() => import("@/components/admin/invoice/InvoicePDFButton"), { ssr: false })
 
 interface Registration {
   id: number
@@ -14,6 +19,8 @@ interface Registration {
   whatsapp: string
   address: string
   heightWeight: string
+  bmi: number | null
+  programPeriodId: number
   programPeriod: { name: string; startDate: string; endDate: string; price: number; dpAmount: number }
   healthComplaints: string[]
   clinicalDetails: string
@@ -22,11 +29,27 @@ interface Registration {
   treatmentHistory: string
   currentMeds: string
   confidenceLevel: number
-  status: "PENDING_PAYMENT" | "CONFIRMED" | "CANCELLED"
+  status: "PENDING_PAYMENT" | "CONFIRMED" | "FULLY_PAID" | "CANCELLED"
   paymentNote: string | null
   emailSent: boolean
   submittedAt: string
   confirmedAt: string | null
+}
+
+interface SiteSettings {
+  bank_name: string
+  bank_account_number: string
+  bank_account_name: string
+}
+
+interface PeriodWithFilled {
+  id: number
+  name: string
+  startDate: string
+  endDate: string
+  quota: number
+  isActive: boolean
+  filled: number
 }
 
 function formatDate(d: string) {
@@ -36,10 +59,18 @@ function formatRupiah(n: number) {
   return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 }).format(n)
 }
 
+function getBmiCategory(bmi: number): { label: string; cls: string } {
+  if (bmi < 18.5) return { label: "Kurang berat badan", cls: "bg-blue-100 text-blue-700" }
+  if (bmi < 25)   return { label: "Normal / ideal",        cls: "bg-green-100 text-green-700" }
+  if (bmi < 30)   return { label: "Kelebihan berat badan", cls: "bg-amber-100 text-amber-700" }
+  return           { label: "Obesitas",                    cls: "bg-red-100 text-red-600" }
+}
+
 const STATUS_OPTIONS = [
-  { value: "PENDING_PAYMENT", label: "Menunggu Bayar", cls: "bg-amber-100 text-amber-700" },
-  { value: "CONFIRMED", label: "Terkonfirmasi", cls: "bg-green-100 text-green-700" },
-  { value: "CANCELLED", label: "Dibatalkan", cls: "bg-red-100 text-red-600" },
+  { value: "PENDING_PAYMENT", label: "Menunggu DP",     cls: "bg-amber-100 text-amber-700" },
+  { value: "CONFIRMED",       label: "DP Dikonfirmasi", cls: "bg-blue-100 text-blue-700" },
+  { value: "FULLY_PAID",      label: "Lunas",           cls: "bg-green-100 text-green-700" },
+  { value: "CANCELLED",       label: "Dibatalkan",      cls: "bg-red-100 text-red-600" },
 ]
 
 export default function RegistrasiDetailPage() {
@@ -51,18 +82,73 @@ export default function RegistrasiDetailPage() {
   const [saving, setSaving] = useState(false)
   const [status, setStatus] = useState<string>("")
   const [paymentNote, setPaymentNote] = useState("")
+  const [siteSettings, setSiteSettings] = useState<SiteSettings>({
+    bank_name: "BCA",
+    bank_account_number: "",
+    bank_account_name: "",
+  })
+  const [showInvoice, setShowInvoice] = useState(false)
+  const [showReschedule, setShowReschedule] = useState(false)
+  const [periods, setPeriods] = useState<PeriodWithFilled[]>([])
+  const [loadingPeriods, setLoadingPeriods] = useState(false)
+  const [selectedPeriodId, setSelectedPeriodId] = useState<number | null>(null)
+  const [rescheduling, setRescheduling] = useState(false)
 
   const fetchData = useCallback(async () => {
-    const res = await fetch(`/api/admin/registrasi/${params.id}`)
-    if (!res.ok) { router.push("/admin/registrasi"); return }
-    const json = await res.json()
+    const [regRes, settingsRes] = await Promise.all([
+      fetch(`/api/admin/registrasi/${params.id}`),
+      fetch("/api/settings"),
+    ])
+    if (!regRes.ok) { router.push("/admin/registrasi"); return }
+    const json = await regRes.json()
     setData(json)
     setStatus(json.status)
     setPaymentNote(json.paymentNote ?? "")
+    if (settingsRes.ok) {
+      const s = await settingsRes.json()
+      setSiteSettings((prev) => ({
+        bank_name: s.bank_name || prev.bank_name,
+        bank_account_number: s.bank_account_number || prev.bank_account_number,
+        bank_account_name: s.bank_account_name || prev.bank_account_name,
+      }))
+    }
     setLoading(false)
   }, [params.id, router])
 
   useEffect(() => { fetchData() }, [fetchData])
+
+  async function handleOpenReschedule() {
+    setShowReschedule(true)
+    setLoadingPeriods(true)
+    setSelectedPeriodId(null)
+    const res = await fetch("/api/admin/program/7-hari")
+    if (res.ok) {
+      const all: PeriodWithFilled[] = await res.json()
+      setPeriods(all.filter((p) => p.isActive && p.filled < p.quota && p.id !== data?.programPeriodId))
+    }
+    setLoadingPeriods(false)
+  }
+
+  async function handleConfirmReschedule() {
+    if (!selectedPeriodId) return
+    setRescheduling(true)
+    const res = await fetch(`/api/admin/registrasi/${params.id}/reschedule`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ periodId: selectedPeriodId }),
+    })
+    if (res.ok) {
+      showToast("Jadwal berhasil diubah.", "success")
+      setShowReschedule(false)
+      setSelectedPeriodId(null)
+      setLoading(true)
+      await fetchData()
+    } else {
+      const d = await res.json().catch(() => ({}))
+      showToast(d.error ?? "Gagal mengubah jadwal.", "error")
+    }
+    setRescheduling(false)
+  }
 
   async function handleSave() {
     setSaving(true)
@@ -76,8 +162,8 @@ export default function RegistrasiDetailPage() {
       setData(updated)
       showToast("Perubahan berhasil disimpan.", "success")
     } else {
-      const data = await res.json().catch(() => ({}))
-      showToast(data.error ?? "Gagal menyimpan perubahan.", "error")
+      const d = await res.json().catch(() => ({}))
+      showToast(d.error ?? "Gagal menyimpan perubahan.", "error")
     }
     setSaving(false)
   }
@@ -88,6 +174,24 @@ export default function RegistrasiDetailPage() {
   if (!data) return null
 
   const statusInfo = STATUS_OPTIONS.find((s) => s.value === data.status) ?? STATUS_OPTIONS[0]
+
+  const invoiceData = buildRegistrationInvoice(
+    {
+      id: data.id,
+      registrationCode: data.registrationCode,
+      fullName: data.fullName,
+      submittedAt: data.submittedAt,
+      status: data.status,
+    },
+    {
+      name: data.programPeriod.name,
+      startDate: data.programPeriod.startDate,
+      endDate: data.programPeriod.endDate,
+      price: data.programPeriod.price,
+      dpAmount: data.programPeriod.dpAmount,
+    },
+    siteSettings
+  )
 
   return (
     <div className="max-w-4xl mx-auto">
@@ -126,13 +230,61 @@ export default function RegistrasiDetailPage() {
             <Row label="Pekerjaan" value={data.occupation} />
             <Row label="WhatsApp" value={data.whatsapp} />
             <Row label="Alamat" value={data.address} />
-            <Row label="Tinggi / Berat" value={data.heightWeight} />
+            <div className="flex gap-3 text-sm">
+              <span className="text-gray-400 w-36 flex-shrink-0">Tinggi / Berat</span>
+              <span className="text-gray-800 flex-1 flex flex-wrap items-center gap-2">
+                {data.heightWeight}
+                {data.bmi != null && (() => {
+                  const cat = getBmiCategory(data.bmi)
+                  return (
+                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${cat.cls}`}>
+                      BMI {data.bmi} · {cat.label}
+                    </span>
+                  )
+                })()}
+              </span>
+            </div>
           </Section>
 
           <Section title="💰 Pembayaran">
             <Row label="Total Program" value={formatRupiah(data.programPeriod.price)} />
             <Row label="DP (50%)" value={formatRupiah(data.programPeriod.dpAmount)} />
           </Section>
+
+          {/* Invoice section */}
+          <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-5">
+            <div className="flex items-center justify-between pb-2 mb-3 border-b border-gray-50">
+              <h3 className="text-sm font-semibold text-gray-700">🧾 Invoice / Tagihan</h3>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-gray-400 font-mono">INV-{data.registrationCode}</span>
+                <button
+                  onClick={() => setShowInvoice((v) => !v)}
+                  className="text-xs text-green-600 hover:text-green-800 font-medium"
+                >
+                  {showInvoice ? "Sembunyikan ↑" : "Lihat Invoice ↓"}
+                </button>
+              </div>
+            </div>
+
+            {data.status === "CANCELLED" && (
+              <div className="mb-3 flex items-center gap-2 bg-red-50 border border-red-100 rounded-lg px-3 py-2 text-sm text-red-700">
+                <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+                </svg>
+                Pendaftaran ini telah dibatalkan. Invoice di bawah hanya sebagai arsip.
+              </div>
+            )}
+
+            <div className="flex items-center gap-3 mb-3">
+              <InvoicePDFButton invoice={invoiceData} />
+            </div>
+
+            {showInvoice && (
+              <div className="mt-2">
+                <InvoicePreview invoice={invoiceData} />
+              </div>
+            )}
+          </div>
 
           <Section title="🏥 Data Kesehatan">
             <Row label="Keluhan Utama" value={data.healthComplaints.join(", ") || "—"} />
@@ -148,7 +300,10 @@ export default function RegistrasiDetailPage() {
         {/* Right — status panel */}
         <div className="space-y-4">
           <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-5">
-            <h3 className="text-sm font-semibold text-gray-700 mb-4">Update Status</h3>
+            <h3 className="text-sm font-semibold text-gray-700 mb-1">Update Status</h3>
+            <p className="text-xs text-gray-400 mb-4 leading-relaxed">
+              💡 Jika peserta bayar lunas, set ke <strong>Lunas</strong> dan simpan <em>sebelum</em> mengirim kode konfirmasi.
+            </p>
 
             <div className="space-y-2 mb-4">
               {STATUS_OPTIONS.map((opt) => (
@@ -187,6 +342,79 @@ export default function RegistrasiDetailPage() {
               Chat via WhatsApp
             </a>
           </div>
+
+          {/* Reschedule */}
+          {data.status !== "CANCELLED" && (
+            <div className="bg-white border border-gray-100 rounded-xl shadow-sm p-5">
+              <div className="flex items-center justify-between mb-1">
+                <h3 className="text-sm font-semibold text-gray-700">🔄 Reschedule</h3>
+                <button
+                  onClick={showReschedule ? () => { setShowReschedule(false); setSelectedPeriodId(null) } : handleOpenReschedule}
+                  className="text-xs text-green-600 hover:text-green-800 font-medium"
+                >
+                  {showReschedule ? "Tutup ↑" : "Ganti Jadwal ↓"}
+                </button>
+              </div>
+              <p className="text-xs text-gray-400 mb-3">Pindahkan peserta ke periode program yang berbeda.</p>
+
+              {showReschedule && (
+                <div>
+                  {loadingPeriods ? (
+                    <p className="text-xs text-gray-400 py-2">Memuat jadwal…</p>
+                  ) : periods.length === 0 ? (
+                    <div className="text-center py-3">
+                      <p className="text-xs text-gray-500 mb-3">Tidak ada jadwal aktif yang tersedia saat ini.</p>
+                      <Link
+                        href="/admin/program/7-hari"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-white bg-green-600 hover:bg-green-700 px-3 py-1.5 rounded-lg transition"
+                      >
+                        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                        </svg>
+                        Buat Jadwal Baru
+                      </Link>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {periods.map((p) => (
+                        <label
+                          key={p.id}
+                          className={`flex items-start gap-2.5 cursor-pointer p-2.5 rounded-lg border transition ${
+                            selectedPeriodId === p.id
+                              ? "border-green-200 bg-green-50"
+                              : "border-gray-100 hover:bg-gray-50"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="reschedule_period"
+                            value={p.id}
+                            checked={selectedPeriodId === p.id}
+                            onChange={() => setSelectedPeriodId(p.id)}
+                            className="accent-green-600 mt-0.5 flex-shrink-0"
+                          />
+                          <div>
+                            <p className="text-xs font-medium text-gray-800">{p.name}</p>
+                            <p className="text-xs text-gray-400">
+                              {formatDate(p.startDate)} – {formatDate(p.endDate)}
+                            </p>
+                            <p className="text-xs text-gray-400">{p.quota - p.filled} slot tersedia</p>
+                          </div>
+                        </label>
+                      ))}
+                      <button
+                        onClick={handleConfirmReschedule}
+                        disabled={!selectedPeriodId || rescheduling}
+                        className="mt-1 w-full py-2 bg-green-600 hover:bg-green-700 text-white text-sm font-medium rounded-lg transition-colors disabled:opacity-50"
+                      >
+                        {rescheduling ? "Memproses…" : "Konfirmasi Reschedule"}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>

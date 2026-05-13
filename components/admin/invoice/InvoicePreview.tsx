@@ -8,9 +8,10 @@ export interface InvoicePreviewData {
   invoiceNumber: string
   clientName: string
   invoiceDate: string
-  paymentStatus: "LUNAS" | "BELUM_LUNAS"
+  paymentStatus: "LUNAS" | "BELUM_LUNAS" | "DIBATALKAN"
   notes?: string | null
   totalAmount: number
+  filenameSuffix?: string
   author?: { name: string }
   paymentDetail?: {
     bankName: string
@@ -41,6 +42,7 @@ function formatDate(iso: string) {
 export default function InvoicePreview({ invoice }: Props) {
   const total = calcTotal(invoice.items)
   const isLunas = invoice.paymentStatus === "LUNAS"
+  const isDibatalkan = invoice.paymentStatus === "DIBATALKAN"
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden print:shadow-none print:border-0">
@@ -117,12 +119,12 @@ export default function InvoicePreview({ invoice }: Props) {
             {/* Status badge — besar, di bawah total */}
             <div className="flex justify-end">
               <span className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-semibold ${
-                isLunas
-                  ? "bg-green-600 text-white"
-                  : "bg-amber-500 text-white"
+                isLunas      ? "bg-green-600 text-white" :
+                isDibatalkan ? "bg-gray-400 text-white" :
+                               "bg-amber-500 text-white"
               }`}>
                 <span className="w-2 h-2 rounded-full bg-white/70" />
-                {isLunas ? "LUNAS" : "BELUM LUNAS"}
+                {isLunas ? "LUNAS" : isDibatalkan ? "DIBATALKAN" : "BELUM LUNAS"}
               </span>
             </div>
           </div>
