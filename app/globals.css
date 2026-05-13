@@ -31,6 +31,27 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading, "Plus Jakarta Sans", sans-serif);
 }
 
+/* Form input base style */
+.input {
+  width: 100%;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #111827;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  resize: vertical;
+}
+.input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+.input::placeholder {
+  color: #9ca3af;
+}
+
 /* Glassmorphism cards */
 .glass-card {
   background: var(--glass-bg);

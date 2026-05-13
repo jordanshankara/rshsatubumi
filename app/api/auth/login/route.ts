@@ -4,9 +4,11 @@ import { prisma } from "@/lib/db";
 import { signToken, cookieName, checkRateLimit, resetRateLimit } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
-  const ip = req.headers.get("x-forwarded-for") ?? req.headers.get("x-real-ip") ?? "unknown";
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim()
+    ?? req.headers.get("x-real-ip")
+    ?? "unknown";
 
-  const { allowed, remaining } = checkRateLimit(ip);
+  const { allowed } = checkRateLimit(ip);
   if (!allowed) {
     return NextResponse.json(
       { error: "Terlalu banyak percobaan login. Coba lagi dalam 15 menit." },
@@ -19,6 +21,23 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Username dan password wajib diisi." }, { status: 400 });
   }
 
+  // Verify Turnstile token
+  if (!body.turnstileToken) {
+    return NextResponse.json({ error: "Verifikasi CAPTCHA diperlukan." }, { status: 400 });
+  }
+  const tsRes = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      secret: process.env.TURNSTILE_SECRET_KEY,
+      response: body.turnstileToken,
+    }),
+  });
+  const tsData = await tsRes.json();
+  if (!tsData.success) {
+    return NextResponse.json({ error: "Verifikasi CAPTCHA gagal. Silakan coba lagi." }, { status: 400 });
+  }
+
   const user = await prisma.user.findUnique({ where: { username: body.username } });
   if (!user) {
     return NextResponse.json({ error: "Username atau password salah." }, { status: 401 });
@@ -26,10 +45,7 @@ export async function POST(req: NextRequest) {
 
   const valid = await bcrypt.compare(body.password, user.password);
   if (!valid) {
-    return NextResponse.json(
-      { error: "Username atau password salah.", remaining },
-      { status: 401 }
-    );
+    return NextResponse.json({ error: "Username atau password salah." }, { status: 401 });
   }
 
   resetRateLimit(ip);

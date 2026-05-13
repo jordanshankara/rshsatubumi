@@ -49,6 +49,12 @@ export async function PUT(req: NextRequest, { params }: Context) {
   const id = parseInt(idStr, 10)
   if (isNaN(id)) return NextResponse.json({ error: "ID tidak valid" }, { status: 400 })
 
+  const sysCheck = await prisma.invoice.findUnique({ where: { id }, select: { isSystemGenerated: true } })
+  if (!sysCheck) return NextResponse.json({ error: "Invoice tidak ditemukan" }, { status: 404 })
+  if (sysCheck.isSystemGenerated) {
+    return NextResponse.json({ error: "Invoice ini dikelola sistem dan tidak dapat diubah." }, { status: 403 })
+  }
+
   const body = await req.json().catch(() => null)
   if (!body?.clientName || !body?.invoiceDate || !body?.items?.length) {
     return NextResponse.json({ error: "Nama klien, tanggal, dan item wajib diisi." }, { status: 400 })
@@ -94,6 +100,12 @@ export async function DELETE(_req: NextRequest, { params }: Context) {
   const { id: idStr } = await params
   const id = parseInt(idStr, 10)
   if (isNaN(id)) return NextResponse.json({ error: "ID tidak valid" }, { status: 400 })
+
+  const sysCheck = await prisma.invoice.findUnique({ where: { id }, select: { isSystemGenerated: true } })
+  if (!sysCheck) return NextResponse.json({ error: "Invoice tidak ditemukan" }, { status: 404 })
+  if (sysCheck.isSystemGenerated) {
+    return NextResponse.json({ error: "Invoice ini dikelola sistem dan tidak dapat dihapus." }, { status: 403 })
+  }
 
   // Items cascade-delete via schema onDelete: Cascade
   await prisma.invoice.delete({ where: { id } })

@@ -56,6 +56,7 @@ model Category {
 enum PaymentStatus {
   LUNAS
   BELUM_LUNAS
+  DIBATALKAN
 }
 
 model PaymentDetail {
@@ -81,20 +82,23 @@ model InvoiceProduct {
 }
 
 model Invoice {
-  id              Int           @id @default(autoincrement())
-  invoiceNumber   String        @unique @db.VarChar(50)
-  clientName      String        @db.VarChar(255)
-  invoiceDate     DateTime      @db.Date
-  paymentStatus   PaymentStatus @default(BELUM_LUNAS)
-  totalAmount     Decimal       @db.Decimal(15, 2)
-  notes           String?       @db.Text
-  authorId        Int
-  author          User          @relation(fields: [authorId], references: [id])
-  paymentDetailId Int?
-  paymentDetail   PaymentDetail? @relation(fields: [paymentDetailId], references: [id])
-  items           InvoiceItem[]
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
+  id                Int            @id @default(autoincrement())
+  invoiceNumber     String         @unique @db.VarChar(50)
+  clientName        String         @db.VarChar(255)
+  invoiceDate       DateTime       @db.Date
+  paymentStatus     PaymentStatus  @default(BELUM_LUNAS)
+  totalAmount       Decimal        @db.Decimal(15, 2)
+  notes             String?        @db.Text
+  authorId          Int?
+  author            User?          @relation(fields: [authorId], references: [id])
+  paymentDetailId   Int?
+  paymentDetail     PaymentDetail? @relation(fields: [paymentDetailId], references: [id])
+  registrationId    Int?           @unique
+  registration      Registration?  @relation(fields: [registrationId], references: [id])
+  isSystemGenerated Boolean        @default(false)
+  items             InvoiceItem[]
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
 }
 
 model InvoiceItem {
@@ -105,4 +109,74 @@ model InvoiceItem {
   quantity    Int
   price       Decimal @db.Decimal(15, 2)
   discount    Decimal @db.Decimal(5, 2) @default(0)
+}
+
+// ── Program Registration ──────────────────────────────────
+
+enum RegistrationStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  FULLY_PAID
+  CANCELLED
+}
+
+model ProgramPeriod {
+  id            Int            @id @default(autoincrement())
+  name          String         @db.VarChar(100)
+  startDate     DateTime       @db.Date
+  endDate       DateTime       @db.Date
+  price         Int
+  dpAmount      Int
+  quota         Int            @default(20)
+  isActive      Boolean        @default(true)
+  registrations Registration[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Registration {
+  id               Int                @id @default(autoincrement())
+  registrationCode String             @unique @db.VarChar(20)
+
+  // Data Pribadi
+  fullName         String             @db.VarChar(255)
+  birthDate        DateTime           @db.Date
+  occupation       String             @db.VarChar(255)
+  whatsapp         String             @db.VarChar(30)
+  address          String             @db.Text
+  heightWeight     String             @db.VarChar(100)
+
+  // Program
+  programPeriodId  Int
+  programPeriod    ProgramPeriod      @relation(fields: [programPeriodId], references: [id])
+
+  // Data Kesehatan (healthComplaints stored as JSON string)
+  healthComplaints String             @db.Text
+  clinicalDetails  String             @db.Text
+  bmi              Float?
+  emotionState     String             @db.Text
+  foodAllergies    String             @db.Text
+  treatmentHistory String             @db.Text
+  currentMeds      String             @db.Text
+  confidenceLevel  Int
+
+  // Status & Admin
+  status           RegistrationStatus @default(PENDING_PAYMENT)
+  paymentNote      String?            @db.Text
+  emailSent        Boolean            @default(false)
+  sheetsRowId      String?            @db.VarChar(50)
+
+  submittedAt      DateTime           @default(now())
+  confirmedAt      DateTime?
+
+  invoice          Invoice?
+
+  @@index([programPeriodId])
+  @@index([status])
+}
+
+model SiteSetting {
+  key       String   @id @db.VarChar(100)
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
 }

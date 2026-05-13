@@ -12,7 +12,7 @@ export interface JWTPayload {
 }
 
 export function signToken(payload: JWTPayload): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: "30m" });
+  return jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
 }
 
 export function verifyToken(token: string): JWTPayload | null {
@@ -59,4 +59,41 @@ export function checkRateLimit(ip: string): { allowed: boolean; remaining: numbe
 
 export function resetRateLimit(ip: string) {
   loginAttempts.delete(ip);
+}
+
+// ── Admin Authorization Helper ─────────────────────────────────────────────────
+
+export async function requireAdmin(): Promise<Response | null> {
+  const session = await getSession();
+  if (!session || session.role !== "ADMIN") {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  return null; // null = authorized
+}
+
+// ── Confirm Code Rate Limiter (10 attempts / 15 min per IP) ───────────────────
+
+const confirmAttempts = new Map<string, { count: number; resetAt: number }>();
+
+export function checkConfirmRateLimit(ip: string): { allowed: boolean } {
+  const now = Date.now();
+  const window = 15 * 60 * 1000;
+  const max = 10;
+
+  const entry = confirmAttempts.get(ip);
+
+  if (!entry || now > entry.resetAt) {
+    confirmAttempts.set(ip, { count: 1, resetAt: now + window });
+    return { allowed: true };
+  }
+
+  if (entry.count >= max) {
+    return { allowed: false };
+  }
+
+  entry.count++;
+  return { allowed: true };
 }

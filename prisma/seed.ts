@@ -101,6 +101,23 @@ async function main() {
     console.log("✓ InvoiceProduct (6 produk)");
   }
 
+  // ── Site Settings ────────────────────────────────────────
+  const defaultSettings = [
+    { key: "notification_emails", value: "jordanshankara@gmail.com,rshsatubumi@gmail.com" },
+    { key: "whatsapp_cs", value: "62816677225" },
+    { key: "bank_name", value: "BCA" },
+    { key: "bank_account_number", value: "5050096370" },
+    { key: "bank_account_name", value: "SITI ROHMAH" },
+  ]
+  for (const s of defaultSettings) {
+    await prisma.siteSetting.upsert({
+      where: { key: s.key },
+      update: {},
+      create: s,
+    })
+  }
+  console.log("✓ SiteSetting (5 default keys)")
+
   console.log("\nSeeding selesai!");
   console.log("Login: username=admin, password=admin123");
   console.log("⚠️  Ganti password setelah login pertama!");

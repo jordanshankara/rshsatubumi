@@ -58,6 +58,7 @@ export default function ArticleForm({ articleId, initial }: Props) {
   const [saving, setSaving] = useState<"draft" | "publish" | null>(null);
   const [error, setError] = useState("");
   const [missingModal, setMissingModal] = useState<string[]>([]);
+  const [isDirty, setIsDirty] = useState(false);
 
   // Auto-generate slug from title for new articles
   useEffect(() => {
@@ -66,8 +67,20 @@ export default function ArticleForm({ articleId, initial }: Props) {
     }
   }, [form.title, slugEdited, articleId]);
 
+  // Warn before navigating away with unsaved changes
+  useEffect(() => {
+    if (!isDirty) return;
+    const handler = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handler);
+    return () => window.removeEventListener("beforeunload", handler);
+  }, [isDirty]);
+
   function set<K extends keyof typeof form>(field: K, value: (typeof form)[K]) {
     setForm((f) => ({ ...f, [field]: value }));
+    setIsDirty(true);
   }
 
   async function submit(status: "DRAFT" | "PUBLISHED") {
@@ -105,6 +118,7 @@ export default function ArticleForm({ articleId, initial }: Props) {
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error ?? "Terjadi kesalahan."); return; }
+      setIsDirty(false); // clear dirty flag before navigation
       router.push("/admin/artikel");
       router.refresh();
     } catch {
